@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Nigam — IIT Mandi</title>
+<meta name="claude:search" content="A multipage academic website for a computer vision, biometrics and medical imaging researcher at IIT Mandi. Visitors move between home, research cluster pages, projects, a searchable publication list with per-year chart and copyable citations, people, teaching and leadership, with page transitions, scroll animations, an animated flow-field hero and a quick-search palette. White pages, serif headings and cherry-red accents, like a modern lab or faculty homepage.">
+<meta name="description" content="Aditya Nigam, IIT Mandi — biometrics, gait and egocentric vision, medical image analysis, generative AI and deepfake forensics.">
+<style>
+/* VOICE: formal, scholarly, quietly modern — a top lab's homepage.
+   IDEA: generation as transport — particles flowing from noise to an iris, the group's own flow-matching idea.
+   PICTURE: full-bleed animated flow field on Home; research figures as plates on every cluster page.
+   COLOUR and TYPE: white ground, ink #1a1a1a, cherry red #C1121F; Cambria headings, Georgia body.
+   LAYOUT: hash-routed pages, sticky header, hairline rules, alternating bands, no boxed cards. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#5d5d5d,#a8a8a8);--rule:light-dark(#e6e6e6,#2a2b2e);--red:light-dark(#C1121F,#ff5a66);--tint:light-dark(#fbf4f4,#1b1517);--slate:light-dark(#8b95a7,#6f7a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Cambria,"Cambria Math",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.015em}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:clamp(21px,2.2vw,26px)}
+h4{font-size:18px;line-height:1.3}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+img{max-width:100%;display:block}
+button{font:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,6vw,96px) 0}
+.band+.band{border-top:1px solid var(--rule)}
+.mute{color:var(--mute)}.lead{font-size:clamp(17px,1.6vw,19px);max-width:66ch;color:var(--mute);margin:14px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,60px)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--red);color:var(--red);background:transparent;text-decoration:none;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover,.btn.solid{background:var(--red);color:#fff}
+.btn.solid:hover{filter:brightness(1.08)}
+.lnk{font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;color:var(--red);padding:0}
+.lnk:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.top.sc{border-color:var(--rule);box-shadow:0 6px 24px -18px rgba(0,0,0,.35)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{flex:none}
+.brand b{font-family:Cambria,Georgia,serif;font-size:19px}
+.brand span{display:block;font-size:12.5px;color:var(--mute);line-height:1.1}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{position:relative;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px}
+nav.main a::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+nav.main a.on{color:var(--red)}
+.kbtn{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute);cursor:pointer;font-size:14px;flex:none}
+.kbtn kbd{font:12px/1 Georgia,serif;border:1px solid var(--rule);border-radius:4px;padding:3px 5px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+@media(max-width:1060px){nav.main{display:none}.burger{display:inline-grid;place-items:center}.kbtn{margin-left:auto}.kbtn .t,.kbtn kbd{display:none}}
+.drawer{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:1fr minmax(0,360px);visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .sh{background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+.drawer.open .sh{opacity:1}
+.drawer .pn{background:var(--bg);padding:22px 26px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;gap:2px;overflow:auto}
+.drawer.open .pn{transform:none}
+.drawer .pn a{font-family:Cambria,Georgia,serif;font-size:24px;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule)}
+.drawer .pn a.on{color:var(--red)}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<header class="top" id="hdr"><div class="wrap">
+<a class="brand" href="#home" aria-label="Aditya Nigam, home">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--red)" stroke-width="1.6"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="var(--red)" stroke-width=".9" stroke-dasharray="1.5 2.2"/><circle cx="17" cy="17" r="5" fill="var(--ink)"/><circle cx="15.2" cy="15.2" r="1.3" fill="var(--bg)"/></svg>
+<div><b>Aditya Nigam</b><span>IIT Mandi</span></div></a>
+<nav class="main" id="nav"></nav>
+<button class="kbtn" id="kopen" aria-label="Search the site"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><span class="t">Search</span><kbd id="kk">Ctrl K</kbd></button>
+<button class="burger" id="bopen" aria-label="Open menu"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</div></header>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="sh" id="dsh"></div><nav class="pn" id="dnav" aria-label="Site"></nav></div>
+
+<style>
+main{view-transition-name:page;min-height:70vh}
+::view-transition-old(page){animation:vtout .22s ease both}
+::view-transition-new(page){animation:vtin .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(14px)}}
+.phead{padding:clamp(40px,6vw,88px) 0 clamp(26px,3vw,40px);border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--red)}
+.phead .art{position:absolute;right:-60px;top:-40px;width:min(46vw,560px);opacity:.9;pointer-events:none}
+@media(max-width:760px){.phead .art{display:none}}
+</style>
+<main id="app" tabindex="-1"></main>
+
+<style>
+/* Home */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 34%,color-mix(in srgb,var(--bg) 0%,transparent) 66%)}
+.hero .wrap{position:relative;width:100%;padding-top:40px;padding-bottom:40px}
+.hero .txt{max-width:640px}
+.hero .role{font-size:19px;margin:16px 0 2px}
+.hero .inst{color:var(--mute);margin:0 0 22px}
+.hero .say{font-size:clamp(19px,2vw,23px);font-family:Cambria,Georgia,serif;margin:0 0 28px;min-height:2.4em}
+.hero .say .w{color:var(--red);border-right:2px solid var(--red);padding-right:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .cap{position:absolute;right:max(5vw,18px);bottom:18px;font-size:13px;color:var(--mute);text-align:right;max-width:300px}
+@media(max-width:760px){.hero{min-height:auto;align-items:start}.hero .veil{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 55%,transparent 100%)}.hero .wrap{padding-bottom:300px}.hero .cap{display:none}}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.stats div{padding:22px 16px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:Cambria,Georgia,serif;font-size:clamp(28px,3vw,38px);color:var(--red);line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(4){border-left:0;padding-left:0}.stats div:nth-child(n+4){border-top:1px solid var(--rule)}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0!important;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.marq{overflow:hidden;border-bottom:1px solid var(--rule);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .tr{display:flex;gap:44px;width:max-content;animation:mq 42s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq span{font-family:Cambria,Georgia,serif;font-size:21px;color:var(--mute);white-space:nowrap}
+.marq span i{font-style:normal;color:var(--red);margin-right:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
+.tile{position:relative;display:block;overflow:hidden;border-radius:8px;text-decoration:none;color:#fff;min-height:300px;grid-column:span 2;isolation:isolate}
+.tile:nth-child(1),.tile:nth-child(2){grid-column:span 3;min-height:340px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);z-index:-2;background:#fff}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,12,0) 30%,rgba(15,10,12,.86) 100%);z-index:-1;transition:background .4s}
+.tile:hover img{transform:scale(1.07)}
+.tile:hover::before{background:linear-gradient(180deg,rgba(120,8,20,.15) 0%,rgba(80,4,12,.9) 100%)}
+.tile .in{position:absolute;left:22px;right:22px;bottom:20px}
+.tile .n{font-family:Cambria,Georgia,serif;font-size:15px;opacity:.85}
+.tile h3{color:#fff;margin:4px 0 6px}
+.tile p{margin:0;font-size:14.5px;opacity:.9;max-height:0;overflow:hidden;transition:max-height .5s,opacity .4s;opacity:0}
+.tile:hover p,.tile:focus-visible p{max-height:120px;opacity:.92}
+.tile .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.tile,.tile:nth-child(1),.tile:nth-child(2){grid-column:span 1;min-height:240px}.tile p{max-height:none;opacity:.9}}
+@media(max-width:540px){.tiles{grid-template-columns:1fr}}
+.news{list-style:none;margin:26px 0 0;padding:0}
+.news li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--rule)}
+.news li:last-child{border-bottom:1px solid var(--rule)}
+.news b{font-family:Cambria,Georgia,serif;color:var(--red);white-space:nowrap}
+@media(max-width:560px){.news li{grid-template-columns:1fr}}
+.quote{font-family:Cambria,Georgia,serif;font-size:clamp(24px,3vw,36px);line-height:1.25;max-width:30ch;margin:0}
+.quote::before{content:"“";color:var(--red)}.quote::after{content:"”";color:var(--red)}
+</style>
+
+<style>
+/* Research */
+.cband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,60px);align-items:center;padding:clamp(34px,4vw,56px) 0;border-top:1px solid var(--rule)}
+.cband:nth-child(even) .pic{order:-1}
+.cband .pic{overflow:hidden;border-radius:8px;cursor:pointer}
+.cband .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);background:#fff}
+.cband:hover .pic img{transform:scale(1.04)}
+.cband .num{font-family:Cambria,Georgia,serif;font-size:56px;line-height:1;color:var(--red);font-weight:700}
+.cband p{max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chips span{font-size:13.5px;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;color:var(--mute)}
+@media(max-width:820px){.cband{grid-template-columns:1fr}.cband:nth-child(even) .pic{order:0}}
+.chero{position:relative;height:clamp(220px,34vw,380px);overflow:hidden;border-radius:10px;margin-top:28px}
+.chero img{width:100%;height:100%;object-fit:cover;background:#fff;transform:scale(1.06);transition:transform 6s ease-out}
+.chero.in img{transform:scale(1)}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 48px;align-items:start;padding:clamp(30px,4vw,50px) 0;border-top:1px solid var(--rule)}
+.spot.rev .txt{order:2}
+.spot .txt{position:sticky;top:90px}
+.spot .txt p{margin:10px 0 12px;max-width:60ch}
+.spot .ven{font-size:14px;color:var(--mute);margin-top:6px}
+.spot .pp{font-size:14.5px;margin:0;padding-left:18px}.spot .pp li{margin-bottom:5px}
+.figs{display:grid;gap:16px}
+.figs.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fig{margin:0;cursor:zoom-in}
+.fig .im{overflow:hidden;border-radius:6px;border:1px solid var(--rule);background:#fff}
+.fig img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fig:hover img{transform:scale(1.03)}
+.fig figcaption{font-size:13.5px;color:var(--mute);margin-top:7px;line-height:1.4}
+@media(max-width:820px){.spot{grid-template-columns:1fr}.spot.rev .txt{order:0}.spot .txt{position:static}.figs.g2{grid-template-columns:1fr}}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--rule);padding-top:26px;margin-top:20px}
+.pn2 a{text-decoration:none;color:var(--ink);display:block;padding:8px 0}
+.pn2 a span{display:block;font-size:13.5px;color:var(--mute)}
+.pn2 a b{font-family:Cambria,Georgia,serif;font-size:20px}
+.pn2 a:hover b{color:var(--red)}
+.pn2 .nx{text-align:right}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px;margin-top:26px}
+.road h4{color:var(--red);margin-bottom:10px}
+.road ul{margin:0;padding-left:18px;font-size:15px}.road li{margin-bottom:8px}
+@media(max-width:820px){.road{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* Lists: projects, pubs, people, cv */
+.proj{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 30px;padding:26px 0;border-top:1px solid var(--rule)}
+.proj .amt{display:block;font-family:Cambria,Georgia,serif;color:var(--red);font-size:24px;font-weight:700;white-space:nowrap}
+.proj .yr{font-family:Cambria,Georgia,serif}
+.proj .st{font-size:13.5px;color:var(--mute)}.proj .st.on{color:var(--red);font-weight:600}
+.proj .st.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.proj .meta{font-size:14.5px;color:var(--mute);margin:4px 0 8px}
+.proj p{margin:0 0 8px;max-width:78ch}
+@media(max-width:640px){.proj{grid-template-columns:1fr}}
+.fund{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 50px;align-items:center;margin:30px 0 10px}
+.bars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:14.5px;margin:7px 0}
+.bars .tr{height:12px;background:var(--tint);border-radius:999px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--red);border-radius:999px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.in .bars .tr i,.bars.in .tr i{width:var(--w)}
+.bars .r b{text-align:right;font-weight:600;white-space:nowrap}
+@media(max-width:820px){.fund{grid-template-columns:1fr}.bars .r{grid-template-columns:110px minmax(0,1fr) 64px}}
+.kpi{display:flex;flex-wrap:wrap;gap:14px 46px}
+.kpi b{display:block;font-family:Cambria,Georgia,serif;font-size:34px;color:var(--red);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.ptools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:26px 0 8px}
+.ptools input{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);flex:1 1 280px;min-height:46px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:14.5px;min-height:40px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.count{font-size:14px;color:var(--mute);margin:12px 0 4px}
+.yc{display:flex;align-items:flex-end;gap:5px;height:130px;margin:26px 0 6px;border-bottom:1px solid var(--rule)}
+.yc button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;border:0;background:none;padding:0;cursor:pointer;color:var(--mute);font-size:11.5px}
+.yc button i{display:block;width:100%;max-width:34px;background:var(--red);opacity:.85;border-radius:3px 3px 0 0;height:0;transition:height .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),opacity .2s}
+.yc.in button i{height:var(--h)}
+.yc button:hover i,.yc button[aria-pressed=true] i{opacity:1;background:var(--ink)}
+.yc button em{font-style:normal;font-size:11px;margin-bottom:3px;color:var(--ink)}
+.yl{display:flex;gap:5px;font-size:11.5px;color:var(--mute)}.yl span{flex:1;text-align:center}
+@media(max-width:560px){.yl span:nth-child(odd){visibility:hidden}.yc button em{display:none}}
+.yg{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 26px;border-top:1px solid var(--rule);padding-top:16px;margin-top:12px}
+.yg>.y{font-family:Cambria,Georgia,serif;font-size:28px;font-weight:700;color:var(--red);position:sticky;top:80px;align-self:start}
+.pub{margin:0 0 20px;padding-left:14px;border-left:2px solid transparent;transition:border-color .25s}
+.pub:hover{border-color:var(--red)}
+.pub .t{font-family:Cambria,Georgia,serif;font-size:17.5px;font-weight:700;line-height:1.3}
+.pub .t a{color:var(--ink);text-decoration:none}.pub .t a:hover{color:var(--red)}
+.pub .au{font-size:15px;color:var(--mute)}.pub .au b{color:var(--ink);font-weight:600}
+.pub .v{font-size:15px}
+.pub .ty{font-size:12px;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.pub .x{font-size:13.5px;color:var(--mute)}
+.pub .acts{display:inline-flex;gap:14px;margin-left:10px;font-size:14px;white-space:nowrap}
+.pub .acts button{background:none;border:0;padding:0;color:var(--red);font-weight:600;cursor:pointer}
+.pub .sm{font-size:15px;margin:4px 0 0;max-width:80ch;display:none}
+.showsum .pub .sm{display:block}
+@media(max-width:560px){.yg{grid-template-columns:1fr}.yg>.y{position:static;font-size:22px}}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 44px;margin:26px 0 50px}
+.per{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start}
+.per .ph{position:relative;width:110px;height:110px}
+.per .ph img{width:110px;height:110px;border-radius:50%;object-fit:cover;filter:grayscale(.25);transition:filter .4s,transform .5s}
+.per .ph::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--red);transform:scale(.92);opacity:.5;transition:transform .5s,opacity .5s}
+.per:hover .ph img{filter:none;transform:scale(1.03)}
+.per:hover .ph::after{transform:scale(1);opacity:1}
+.per .yr{font-family:Cambria,Georgia,serif;color:var(--red);font-weight:700;font-size:15px}
+.per h4{margin:1px 0 3px}
+.per .now{font-size:14.5px;font-weight:600}
+.per .co{font-size:13.5px;color:var(--mute)}
+.per .th{font-size:14px;font-style:italic;margin-top:5px}
+.cur{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 44px;margin:16px 0 0}
+.cur div{padding:14px 0;border-top:1px solid var(--rule)}
+.cur b{font-family:Cambria,Georgia,serif;font-size:18px;display:block}
+.cur span{font-size:14.5px;color:var(--mute)}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--rule)}
+.row .d{font-family:Cambria,Georgia,serif;font-size:17px;color:var(--red);font-weight:700;white-space:nowrap}
+.row p{margin:4px 0 0;max-width:72ch}.row .s{font-size:14.5px;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.tline{position:relative;padding-left:26px;margin-top:18px}
+.tline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--red),var(--rule))}
+.tline .row{grid-template-columns:110px minmax(0,1fr);border-top:0;padding:10px 0 16px;position:relative}
+.tline .row::before{content:"";position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.tt{width:100%;border-collapse:collapse;font-size:15px}
+.tt th{text-align:left;font-weight:600;color:var(--mute);font-size:13.5px;border-bottom:1px solid var(--rule);padding:8px 12px 8px 0}
+.tt td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tt td:first-child{font-family:Cambria,Georgia,serif;font-weight:700;white-space:nowrap}
+.tt .yrrow td{color:var(--red);font-family:Cambria,Georgia,serif;font-size:18px;padding-top:22px;border-bottom:2px solid var(--red)}
+.tt td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.award{display:flex;gap:22px;align-items:center;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:30px 0}
+.award b{font-family:Cambria,Georgia,serif;font-size:24px}
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.yrs i{font-style:normal;font-family:Cambria,Georgia,serif;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:2px 12px;transition:background .3s,color .3s}
+.yrs i:hover{background:var(--red);color:#fff}
+.labs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:30px 0}
+.labs .im{aspect-ratio:4/3}.labs .im img{height:100%;object-fit:cover}
+.labs figcaption b{font-family:Cambria,Georgia,serif;display:block;color:var(--ink);font-size:15px}
+@media(max-width:900px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 36px}
+.adm div{border-top:1px solid var(--rule);padding:12px 0}
+.adm b{font-family:Cambria,Georgia,serif;font-size:17px;display:block}
+.adm span{font-size:14.5px;color:var(--mute)}
+.pat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 44px;padding:30px 0;border-top:1px solid var(--rule);align-items:center}
+.pat p{max-width:62ch}
+@media(max-width:760px){.pat{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 44px;margin-top:30px}
+.cgrid div span{display:block;font-size:13.5px;color:var(--mute)}
+.cgrid div{font-size:18px;overflow-wrap:anywhere}
+.copyb{margin-left:10px;font-size:13.5px;background:none;border:1px solid var(--rule);border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--mute);min-height:30px}
+</style>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:40px 0 30px;margin-top:20px;background:var(--tint)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px 44px}
+footer h4{font-size:16px;margin-bottom:10px}
+footer a{display:block;color:var(--ink);text-decoration:none;font-size:15px;padding:3px 0}
+footer a:hover{color:var(--red)}
+footer .fine{grid-column:1/-1;font-size:13.5px;color:var(--mute);border-top:1px solid var(--rule);padding-top:16px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+#totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--red);cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;z-index:15;box-shadow:0 8px 24px -14px rgba(0,0,0,.45)}
+#totop.show{opacity:1;transform:none}
+.pal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(10,8,9,.45);backdrop-filter:blur(3px)}
+.pal.open{display:flex}
+.pal .bx{width:min(640px,100%);background:var(--bg);border-radius:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden;animation:pop .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--rule);padding:18px 20px;font:inherit;font-size:18px;background:transparent;color:var(--ink);outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:56vh;overflow:auto}
+.pal li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:8px;cursor:pointer}
+.pal li[aria-selected=true]{background:var(--tint)}
+.pal li em{font-style:normal;font-size:12px;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:0 5px;flex:none}
+.pal li span{font-size:15.5px}
+.pal li small{display:block;color:var(--mute);font-size:13px}
+.pal .hint{font-size:12.5px;color:var(--mute);padding:8px 16px;border-top:1px solid var(--rule)}
+dialog#lb{border:0;padding:0;max-width:min(96vw,1400px);background:transparent}
+dialog#lb::backdrop{background:rgba(8,6,7,.86)}
+dialog#lb img{max-height:82vh;width:auto;max-width:100%;border-radius:6px;background:#fff;margin:0 auto}
+dialog#lb p{color:#eee;text-align:center;margin:12px 0 0;font-size:15px}
+.lbb{position:fixed;font-size:16px;min-height:46px;min-width:46px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+#lbx{top:16px;right:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14.5px;opacity:0;transition:opacity .3s,transform .3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer><div class="wrap">
+<div><h4>Aditya Nigam</h4><p class="mute" style="margin:0;font-size:15px">Professor, School of Computing &amp; Electrical Engineering, Indian Institute of Technology Mandi, Kamand, Himachal Pradesh 175005, India<br><a href="mailto:aditya@iitmandi.ac.in" style="display:inline;color:var(--red)">aditya@iitmandi.ac.in</a> · +91 88946 07738</p></div>
+<div><h4>Explore</h4><div id="fnav1"></div></div>
+<div><h4>Research</h4><div id="fnav2"></div></div>
+<div class="fine">© 2026 Aditya Nigam · IIT Mandi · Citation metrics from Google Scholar, September 2026 · Figures are from the group’s own papers and talks.</div>
+</div></footer>
+<button id="totop" aria-label="Back to top">↑</button>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search the site"><div class="bx"><input id="pq" type="text" placeholder="Search pages, research, papers, people…" aria-label="Search" autocomplete="off"><ul id="pl" role="listbox"></ul><div class="hint">↑ ↓ to move · Enter to open · Esc to close</div></div></div>
+<dialog id="lb"><button class="lbb" id="lbx" type="button">Close ✕</button><button class="lbb" id="lbp" type="button" aria-label="Previous figure">←</button><button class="lbb" id="lbn" type="button" aria-label="Next figure">→</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const fig=(src,cap)=>`<figure class="fig rv"><div class="im"><img src="img/${src}.jpg" alt="${esc(cap)}" loading="lazy"></div><figcaption>${esc(cap)}</figcaption></figure>`;
+
+const P=[
+["J",2026,"A. Tandon, A. Sharma, G. Sharma, G. Jaswal, R. Ramachandra, A. Nigam","CreaseGen: Generating Realistic Forehead-Crease via B-Splines, Reinforcement Learning and Diffusion Modeling","Information Fusion (Elsevier)","Vol. 127 · IF 17.4 · Cited by 2","Synthesises realistic forehead-crease images by combining B-spline curve modelling, reinforcement learning and diffusion models to augment data for crease-based verification."],
+["J",2026,"S. Chakraborty, A. Nigam","UniMoRe: Unified Motion Representation via Gait IMU Pretraining","IEEE Sensors","IF 4.5 · In press","Learns a transferable, unified motion representation by self-supervised pretraining on gait inertial (IMU) signals."],
+["J",2026,"P. K. Singh, I. Gulzar, S. Singh, P. Gupta, A. Nigam, et al.","Exploration of Deep Learning Methods for Synthetic T2-Weighted Pelvic MRI Generation from CT Scans: A Technical Feasibility Study","J. Imaging Informatics in Medicine (Springer)","IF 3.1","Assesses whether deep models can synthesise T2-weighted pelvic MRI directly from CT, reducing the need for additional MRI acquisition."],
+["J",2025,"S. Singh, N. Kumari, A. Nigam","Deep Spatio-Temporal Modeling of Vegetation Index and Population Density in Himachal Pradesh, India","Spatial Information Research (Springer)","Vol. 33(4) · IF 2.5 · Cited by 1","Models the spatio-temporal relationship between vegetation index and population density across a Himalayan region."],
+["J",2025,"G. Sharma, G. Jaswal, A. Nigam, R. Ramachandra","FISNET: A Learnable Fusion-based Iris Segmentation Network Improving Robustness Across NIR and VIS Modalities","IEEE Access","Vol. 13 · IF 4.2 · Cited by 4","A learnable fusion network that segments the iris robustly across near-infrared and visible-spectrum imagery."],
+["J",2025,"A. Pandey, P. D. Singh, A. Bhavsar, A. Nigam, et al.","M2SM: A Multi-Modal Signature Matching Network Utilizing Spatio-Temporal Features Extracted from Online Signatures","IJDAR (Springer)","Vol. 28, pp. 701–715 · IF 1.7 · Cited by 7","Fuses complementary spatio-temporal cues from online signatures in a multi-modal network for signature verification."],
+["J",2024,"L. Singh, A. Gupta, A. Nigam","Vibration Recognition of a Distant Pendulum Using a Smartphone","J. Vibration Engineering & Technologies (Springer)","Vol. 12 · IF 3.5 · Cited by 2","Recovers the vibration of a distant pendulum from ordinary smartphone sensing, enabling low-cost remote vibration measurement."],
+["J",2024,"R. R. Jha, A. Muralie, M. Daroch, A. Bhavsar, A. Nigam","Enhancing Autism Spectrum Disorder Identification in Multi-Site MRI: A Multi-Head Cross-Attention and Multi-Context Approach for Unharmonized Data","Artificial Intelligence in Medicine (Elsevier)","Vol. 157 · IF 7.8 · Cited by 9","Uses multi-head cross-attention and multi-context features to identify autism from multi-site, unharmonised MRI while absorbing inter-site variability."],
+["J",2023,"A. Halim, B. V. R. Kumar, A. Niranjan, A. Nigam, W. Schneider, C. K. Ahuja, S. K. Pathak","A Colour Image Segmentation Method and its Application to Medical Images","Signal, Image and Video Processing (Springer)","Vol. 18 · IF 2.7 · Cited by 1","Proposes a colour image-segmentation method and demonstrates it on medical imagery."],
+["J",2023,"R. R. Jha, S. K. Pathak, B. V. R. Kumar, A. Bhavsar, A. Nigam","TrGANet: Transforming 3T to 7T dMRI Using Trapezoidal Rule and Graph-Based Attention Modules","Medical Image Analysis (Elsevier)","Vol. 87 · IF 13.09 · Cited by 10","Upgrades 3T diffusion MRI to 7T quality using a trapezoidal-rule formulation and graph-based attention for finer angular detail."],
+["J",2023,"S. Dogra, L. Singh, A. Nigam, A. Gupta","A Deep Learning-Based Approach for the Inverse Design of Helmholtz Resonators","Materials Today Communications (Elsevier)","Vol. 37 · IF 4.9 · Cited by 14","Inversely designs Helmholtz-resonator geometries from a target acoustic response using a deep-learning surrogate."],
+["J",2023,"R. R. Jha, S. K. Pathak, V. Nath, W. Schneider, B. V. R. Kumar, A. Bhavsar, A. Nigam","Undersampled Single-Shell to MSMT fODF Reconstruction Using a CNN-Based ODE Solver","Computer Methods and Programs in Biomedicine (Elsevier)","Vol. 230 · IF 7.07 · Cited by 6","Reconstructs multi-shell multi-tissue fibre orientation distributions from undersampled single-shell dMRI via a CNN-based ODE solver."],
+["J",2022,"A. Singh, C. Vashist, P. Gaurav, A. Nigam","A Generic Framework for Deep Incremental Cancelable Template Generation","Neurocomputing (Elsevier)","Vol. 467 · IF 6.7 · Cited by 22","A general framework that generates revocable, privacy-preserving biometric templates and supports incremental updates."],
+["J",2022,"R. R. Jha, S. K. Pathak, V. Nath, W. Schneider, B. V. R. Kumar, A. Bhavsar, A. Nigam","VRfRNet: A Volumetric ROI fODF Reconstruction Network for Estimating Multi-Tissue Constrained Spherical Deconvolution from Single-Shell dMRI","Magnetic Resonance Imaging (Elsevier)","Vol. 90 · IF 2.54 · Cited by 17","Estimates multi-tissue constrained spherical deconvolution volumetrically from single-shell dMRI."],
+["J",2022,"R. R. Jha, G. Jaswal, A. Bhavsar, A. Nigam","Single-Shell to Multi-Shell dMRI Transformation Using a Spatial and Volumetric Multi-Level Hierarchical Reconstruction Framework","Magnetic Resonance Imaging (Elsevier)","Vol. 87 · IF 2.54 · Cited by 16","Transforms single-shell into multi-shell diffusion MRI through a hierarchical spatial-and-volumetric reconstruction framework."],
+["J",2022,"A. Kamboj, R. Rani, A. Nigam","A Taxonomic Survey and Deep Feature Learning-Based Approach for Ear Detection and Recognition","The Visual Computer (Springer)","IF 3.4 · Cited by 9","Surveys ear biometrics and contributes a deep feature-learning approach for ear detection and recognition."],
+["J",2021,"A. Kamboj, R. Rani, A. Nigam","CG-ERNet: A Lightweight Curvature Gabor Filtering-Based Ear Recognition Network for Data-Scarce Scenarios","Multimedia Tools and Applications (Springer)","Vol. 80 · IF 2.3 · Cited by 8","A lightweight ear-recognition network using curvature-Gabor filtering, designed for limited training data."],
+["J",2021,"G. Jaswal, D. Thapar, Rohit, Piyush, K. Tiwari, A. Nigam","AI-Biometric-Driven Smartphone App for Strict Post-COVID Home Quarantine Management","IEEE Consumer Electronics Magazine","Vol. 10(3) · IF 5.0 · Cited by 16","A deployable smartphone app that enforces home quarantine by continuously verifying identity and location via on-device biometrics."],
+["J",2020,"A. Singh, A. Arora, A. Nigam","Cancelable Iris Template Generation by Aggregating Patch-Level Ordinal Relations with Holistic Performance and Security Analysis","Image and Vision Computing (Elsevier)","IF 5.01 · Cited by 18","Builds revocable iris templates from patch-level ordinal relations, with a thorough security and performance analysis."],
+["J",2020,"A. Kamboj, R. Rani, R. R. Jha, A. Nigam","CED-Net: A Context-Aware Ear Detection Network for Unconstrained Images","Pattern Analysis and Applications (Springer)","IF 2.6 · Cited by 28","Detects ears reliably in unconstrained images using a context-aware detection network."],
+["J",2020,"T. Misra, A. Arora, R. R. Jha, A. Nigam","SpikeSegNet: A Deep Learning Approach Utilizing an Encoder–Decoder Network with HourGlass for Spike Segmentation and Counting in Wheat Plants from Visual Images","Plant Methods (Springer)","IF 5.2 · Cited by 129","Segments and counts wheat spikes from field images with an hourglass encoder-decoder, supporting automated crop phenotyping."],
+["J",2019,"R. R. Jha, G. Jaswal, Divij, Shrestha, A. Nigam","PixISegNet: A Pixel-Level Iris Segmentation Network Using a Convolutional Encoder-Decoder with a Stacked Hourglass Bottleneck","IET Biometrics (Wiley)","IF 2.09 · Cited by 59","Performs precise pixel-level iris segmentation via a convolutional encoder-decoder with a stacked-hourglass bottleneck."],
+["J",2019,"D. Thapar, G. Jaswal, A. Nigam, C. Arora","A Gait Metric Learning Siamese Network Exploiting Dual Spatio-Temporal 3D-CNN Intra- and LSTM-Based Inter-Gait-Cycle Segment Features","Pattern Recognition Letters (Elsevier)","IF 3.5 · Cited by 46","Recognises gait by learning a metric that fuses 3D-CNN intra-cycle features with LSTM-based inter-cycle dynamics."],
+["J",2019,"A. Thakur, D. Thapar, P. Rajan, A. Nigam","Deep Metric Learning for Bioacoustic Classification: Overcoming Training Data Scarcity Using Dynamic Triplet Loss","J. Acoustical Society of America (JASA)","IF 2.6 · Cited by 55","Classifies bioacoustic signals under data scarcity using deep metric learning with a dynamic triplet loss."],
+["J",2018,"G. Jaswal, A. Nigam, R. Nath, A. Kaul, A. K. Singh","Bring Your Own Hand: How a Single Sensor Brings Multiple Biometrics Together","Soft Computing (Springer)","Vol. 23 · IF 2.4 · Cited by 11","Captures several hand-based biometric traits from a single sensor for convenient multimodal authentication."],
+["J",2018,"S. Bhilare, G. Jaswal, V. Kanhangad, A. Nigam","Single-Sensor Hand-Vein Multimodal Biometric Recognition Using a Multi-Scale Deep Pyramidal Approach","Machine Vision and Applications (Springer)","IF 2.01 · Cited by 48","Recognises hand-vein biometrics from a single sensor using a multi-scale deep pyramidal representation."],
+["J",2017,"G. Jaswal, A. Nigam, R. Nath","DeepKnuckle: Revealing Human Identity","Multimedia Tools and Applications (Springer)","IF 1.40 · Cited by 45","Establishes finger-knuckle prints as a discriminative biometric using deep feature learning."],
+
+["C",2026,"R. Choudhary, S. Raj, S. Kumar, U. Goyal, S. Kashyap, S. Jena, K. Kumar, A. Nigam","Small yet Assistive: Spatially-Aware Post-Training for Low Vision","EMNLP (Main Conference)","","Introduces spatially-aware post-training that equips compact models to act as assistive aids for people with low vision."],
+["C",2026,"P. K. Singh, I. Haq, S. Singh, A. Nigam","VarDeFlow: Variational Deformation Learning with Flow Matching for Multi-Organ Cross-Modality Medical Image Synthesis","MICCAI","In press","Synthesises multi-organ cross-modality medical images by learning deformations with a variational, flow-matching formulation."],
+["C",2026,"P. K. Singh, I. Haq, S. Singh, A. Nigam","PRISM-UNET: A Physics-Guided, Projection-Regularized, Informed State-Space Multi-Resolution U-Net for Medical Image Translation","IEEE ICASSP","","A physics-guided, projection-regularised state-space U-Net that translates between medical imaging modalities at multiple resolutions."],
+["C",2026,"Geetanjali, H. Yadav, A. Nigam, R. Ramachandra, et al.","Diff-IrisPAD: Modeling Bona Fide Iris Distributions for Unsupervised Presentation Attack Detection","IEEE IJCB","In press","Detects iris presentation attacks without attack samples by modelling the distribution of genuine irises with diffusion."],
+["C",2026,"A. Pandey, N. Lakha, A. Nigam, A. Bhavsar, et al.","SwingSign: Where Motion Meets Identity Through Multimodality in Touchless Environment","IEEE IJCB","In press","Authenticates users from touchless, in-air signing by fusing motion and identity cues across modalities."],
+["C",2026,"A. Pandey, N. Lakha, A. Nigam, A. Bhavsar, et al.","OdorNet: An Approach for Smell Digitization and Classification","ICPR","In press","Digitises and classifies olfactory signals with a learned model, an early step toward machine olfaction."],
+["C",2026,"M. Daroch, A. Saldanha, R. R. Jha, A. Nigam","ESCAN: Enhanced Self-Attention-Driven Multi-Level Adaptive Complementary Fusion Network for CT–MRI Image Translation","IEEE ICIP","In press","Translates between CT and MRI using self-attention and multi-level adaptive fusion of complementary features."],
+["C",2026,"R. Thakur, A. Nigam, C. Arora","Debiasing Ultrasound Video Learning via Motion-Aware State-Space Modeling","IEEE/CVF CVPR Workshops (PHAROS)","","Reduces bias in ultrasound-video representation learning using motion-aware state-space modelling."],
+["C",2026,"A. Goel, S. Singh, A. Joshi, R. R. Jha, A. Nigam, A. Bhavsar","TracktletGPT: A Language-like GPT Framework for White Matter Tract Segmentation","IEEE ISBI","","Treats fibre streamlines like language tokens, using a GPT-style model to segment white-matter tracts."],
+["C",2026,"A. Joshi, A. Sharma, A. Goel, R. R. Jha, C. K. Ahuja, A. Bhavsar, A. Nigam","TracTRLFusion: A GPT-Based Multi-Critic Policy Fusion Framework for Fiber Tractography","IEEE ISBI","","Fuses multiple reinforcement-learning critics within a GPT framework to trace fibre tractography more reliably."],
+["C",2026,"P. K. Singh, I. Gulzar, S. Singh, A. Nigam, P. Gupta","Cross-Modal Brain MRI Synthesis via Contrastive Disentanglement and Conditional Diffusion","IEEE ISBI","","Synthesises missing brain-MRI modalities by contrastive disentanglement and conditional diffusion."],
+["C",2026,"I. Gulzar, P. K. Singh, S. Singh, A. Nigam, P. Gupta","Efficient 3D Attention for 3T to 7T Modality Conversion","IEEE ISBI","","Converts 3T MRI to 7T quality using a computationally efficient 3D-attention mechanism."],
+["C",2026,"K. Vishwakarma, A. Nigam","ScoliGaitX: A Deep Multi-Modal Fusion Network for Scoliosis Assessment via Gait Video Analysis","IEEE/CVF WACV","","Assesses scoliosis non-invasively by fusing multi-modal cues from ordinary gait video."],
+["C",2026,"A. Pandey, A. Nigam, A. Bhavsar, A. Sharma, B. Verma, D. Acharya, M. Amir","Trajectory Tactics: When Transformers Learn Exploration to Generate Online Signature","IEEE/CVF WACV","","Generates realistic online signatures by having transformers learn exploratory pen-trajectory strategies."],
+["C",2025,"P. Singh, J. Nigam, M. V. Krishna, A. Bhavsar, A. Nigam","On the Transferability of LaBraM: Evaluating Representations across Visual and Clinical Domains with Convolutional Adapters","ICVGIP","In press","Tests how well the LaBraM EEG foundation model transfers across visual and clinical domains using lightweight convolutional adapters."],
+["C",2025,"J. Nigam, U. Jain, P. Kumar, A. Raj, G. Sharma, A. Singh, A. Kumar, A. Nigam, A. Bhavsar","EEG-Guided Image Synthesis via Hybrid Embedding and Diffusion Framework","ICVGIP","In press","Reconstructs images guided by EEG signals using a hybrid-embedding, diffusion-based framework."],
+["C",2025,"A. Pandey, D. Acharya, B. Verma, A. Nigam, A. Bhavsar","PenFormer: Identifying Signature Truth with Log Normal Aided Multimodal Transformer","ACM Multimedia Asia","","Verifies signature authenticity with a multimodal transformer aided by a log-normal prior on pen dynamics."],
+["C",2025,"S. Kafley, G. Jaswal, A. Nigam, A. Bhavsar, R. Ramachandra","Searching Identity Details across Local-Global Features for Generalized Cross-Domain ECG Recognition","IEEE IJCB","","Recognises identity from ECG across domains by searching complementary local and global features."],
+["C",2025,"G. Sharma, G. Jaswal, A. Nigam, R. Ramachandra","VREyeSAM: Virtual Reality Non-Frontal Iris Segmentation using Foundational Model with Uncertainty Weighted Loss","IEEE IJCB","","Segments non-frontal irises in VR by adapting a segmentation foundation model with an uncertainty-weighted loss."],
+["C",2025,"A. Goel, S. Singh, A. Joshi, R. R. Jha, C. Ahuja, A. Nigam, A. Bhavsar","TractoGPT: A GPT Architecture for White Matter Tract Segmentation","IEEE ISBI","Cited by 1","Applies a GPT-style sequence model to segment white-matter tracts from tractography streamlines."],
+["C",2025,"A. Pandey, A. Bhavsar, A. Nigam, D. Acharya, B. Verma","SIGN-GAIL: Rewarding Online Signature Generation for Digital Imitation","IEEE/CVF WACV Workshops","pp. 1382–1391 · Cited by 2","Uses generative adversarial imitation learning to produce convincing online-signature trajectories."],
+["C",2025,"S. Chakraborty, A. Nigam","DRGait: Dynamism Reinforced Gait Encoder for Identifying Scoliosis in a Noninvasive Way","IJCNN","","Encodes gait dynamism to flag scoliosis non-invasively from walking patterns."],
+["C",2025,"M. Daroch, R. R. Jha, A. Nigam","NoisConFuse-Net: Noise Perturbed Encoder with Complementary Fused Dual Decoder and CLIP-based Contrastive Regulariser for CT Denoising","IJCNN","","Denoises CT with a noise-perturbed encoder, dual complementary decoders and a CLIP-based contrastive regulariser."],
+["C",2025,"A. Tandon, G. Sharma, G. Jaswal, A. Nigam, R. Ramachandra","Generating Realistic Forehead-Creases for User Verification via Conditioned Piecewise Polynomial Curves","IEEE/CVF WACV Workshops","pp. 1412–1420 · Cited by 4","Generates synthetic forehead-crease patterns with conditioned piecewise-polynomial curves to enrich verification training."],
+["C",2024,"A. Pandey, P. D. Singh, A. Bhavsar, A. Nigam, D. Acharya, B. Verma","SIGN-Diffusion: Generating User Specific Online Signature for Digital Verification","ICPR","Cited by 5","A diffusion model that generates user-specific online signatures to support and stress-test digital verification."],
+["C",2024,"A. Goel, B. Singh, A. Joshi, R. R. Jha, C. Ahuja, A. Nigam, A. Bhavsar","TractoEmbed: Modular Multi-level Embedding Framework for White Matter Tract Segmentation","ICPR","Cited by 4","Segments white-matter tracts through a modular, multi-level embedding framework for streamlines."],
+["C",2024,"A. Joshi, A. Sharma, A. Goel, R. R. Jha, C. K. Ahuja, A. Bhavsar, A. Nigam","Tract-RLFormer: A Tract-Specific RL Policy Based Decoder-Only Transformer Network","ICPR","Cited by 1","Traces fibre tracts with a decoder-only transformer trained as a tract-specific RL policy."],
+["C",2024,"D. Thapar, J. Chaudhari, S. Manchanda, A. Nigam, C. Arora","GaitW: Enhancing Gait Recognition in the Wild Using Dynamic Information","ACCV","Cited by 3","Improves in-the-wild gait recognition by better exploiting dynamic motion information."],
+["C",2024,"K. N. Shastry, K. Teja, A. Nigam, C. Arora","Favoring One Among Equals—Not a Good Idea: Many-to-One Matching for Robust Transformer-Based Pedestrian Detection","IEEE/CVF WACV","Cited by 3","Makes transformer-based pedestrian detection more robust by replacing one-to-one with many-to-one label matching."],
+["C",2023,"R. R. Jha, S. K. Pathak, W. Schneider, B. V. R. Kumar, A. Bhavsar, A. Nigam","PA-GAN: Parallel Attention-based GAN for Enhancement of fODF","IEEE ISBI","Cited by 1","Enhances fibre orientation distribution functions using a parallel-attention GAN."],
+["C",2022,"D. Thapar, A. Nigam, C. Arora","Merry Go Round: Rotate a Frame and Fool a DNN","IEEE/CVF CVPR","Cited by 1","Shows that simply rotating a single video frame can fool an otherwise accurate deep network."],
+["C",2022,"R. R. Jha, S. K. Pathak, W. Schneider, B. V. R. Kumar, A. Bhavsar, A. Nigam","LFANET: Transforming 3T Single-Shell to 7T Multi-Shell dMRI Using Deep Learning Based Leapfrog and Attention","IEEE ISBI","","Transforms 3T single-shell dMRI into 7T multi-shell quality using a leapfrog-and-attention network."],
+["C",2022,"R. Bharadwaj, G. Jaswal, A. Nigam, K. Tiwari","Mobile based Human Identification using Forehead Creases: Application and Assessment under COVID-19 Masked Face Scenarios","IEEE/CVF WACV","Cited by 13","Identifies people from forehead creases on mobile devices, a practical biometric when masks hide the lower face."],
+["C",2021,"D. Thapar, A. Nigam, C. Arora","Anonymizing Egocentric Videos","IEEE/CVF ICCV","Cited by 19","Anonymises the wearer’s identity in first-person video while keeping the footage useful; the basis of a granted patent."],
+["C",2021,"R. R. Jha, H. Gupta, A. Nigam, A. Bhavsar, S. Pathak, W. Schneider, B. V. R. Kumar","Enhancing HARDI Reconstruction from Undersampled Data via Multi-Context and Feature Inter-Dependency GAN","IEEE ISBI","Cited by 7","Reconstructs HARDI from undersampled data with a multi-context, feature-interdependency GAN."],
+["C",2020,"P. Srinivasan, D. Thapar, A. Bhavsar, A. Nigam","Hierarchical X-Ray Report Generation via Pathology Tags and Multi-Head Attention","ACCV","Cited by 44","Generates chest X-ray reports hierarchically, guided by pathology tags and multi-head attention."],
+["C",2020,"D. Thapar, C. Arora, A. Nigam","Recognizing Camera Wearer from Hand Gestures in Egocentric Videos","ACM Multimedia","Cited by 8","Identifies the camera wearer from the hand gestures visible in their egocentric video."],
+["C",2020,"A. Singh, P. Gaurav, C. Vashist, A. Nigam, R. P. Yadav","IHashNet: Iris Hashing Network Based on Efficient Multi-Index Hashing","IEEE IJCB","Cited by 9","Enables fast large-scale iris search by learning compact hash codes with multi-index hashing."],
+["C",2020,"D. Thapar, C. Arora, A. Nigam","Is Sharing of Egocentric Video Giving Away Your Biometric Signature?","ECCV","Cited by 16","Shows that sharing first-person video can leak the wearer’s biometric identity."],
+["C",2020,"P. Srinivasan, P. Kaur, A. Bhavsar, A. Nigam","Semantic Features Aided Multi-Scale Reconstruction of Inter-Modality MR Images","IEEE CBMS","Cited by 2","Reconstructs one MR modality from another using semantic features and multi-scale synthesis."],
+["C",2020,"R. R. Jha, A. Nigam, A. Bhavsar, S. Pathak, W. Schneider, B. V. R. Kumar","Multi-Shell D-MRI Reconstruction via Residual Learning utilizing Encoder-Decoder Network with Attention (MSR-Net)","IEEE EMBC","Cited by 15","Reconstructs multi-shell diffusion MRI using a residual attention encoder-decoder."],
+["C",2020,"R. R. Jha, G. Jaswal, A. Nigam, A. Bhavsar, S. K. Pathak, R. Kumar","HLGSNet: Hierarchical and Lightweight Graph Siamese Network with Triplet Loss for fMRI-based Classification of ADHD","IJCNN","Cited by 17","Classifies ADHD from fMRI connectivity with a lightweight hierarchical graph-Siamese network."],
+["C",2019,"Aman, Suraj, A. Nigam","VStegNET: Video Steganography Network using Spatio-Temporal Features and Micro-Bottleneck","BMVC","Cited by 59","Hides and recovers data within video using a spatio-temporal steganography network."],
+["C",2019,"A. Khaund, D. Thapar, A. Nigam","PoshakNet: Framework for Matching Dresses from Real-Life Photos using GAN and Siamese Network","NCVPRIPG","Cited by 3","Matches dresses from casual photos to catalogue images using a GAN plus Siamese network."],
+["C",2019,"Gitika, R. R. Jha, K. Tiwari, A. Nigam","SP-NET: One Shot Fingerprint Singular-Point Detector","BMVC Workshops","Cited by 5","Detects fingerprint singular points in a single shot for faster alignment and matching."],
+["C",2019,"S. Kumari, R. R. Jha, A. Bhavsar, A. Nigam","Autodepth: Single Image Depth Map Estimation via Residual CNN Encoder-Decoder and Stacked Hourglass","IEEE ICIP","Cited by 17","Estimates depth from a single image with a residual encoder-decoder and stacked hourglass modules."],
+["C",2019,"R. R. Jha, S. Patil, A. Bhavsar, A. Nigam","FS2Net: Fiber Structural Similarity Network for Rotation-Invariant Brain Tractography Segmentation using Stacked LSTM-based Siamese Network","CAIP","Cited by 6","Segments brain fibre tracts invariant to rotation with a stacked-LSTM Siamese network."],
+["C",2019,"D. Thapar, G. Jaswal, A. Nigam","FKIMNet: A Finger Dorsal Image Matching Network Comparing Component (Major, Minor, Nail) Matching with Holistic Matching","IJCNN","Cited by 27","Matches finger-dorsal images and compares component-wise with holistic matching."],
+["C",2019,"C. Sonawane, D. P. Singh, R. Sharma, A. Nigam, A. Bhavsar","Fabric Classification and Matching using CNN and Siamese Network for E-commerce","CAIP","","Classifies and matches fabrics for e-commerce with CNN features and a Siamese matcher."],
+["C",2019,"G. Jaswal, A. Nigam","HFDSegNet: Holistic and Generalized Finger Dorsal ROI Segmentation Network","ICPRAM","","Segments the finger-dorsal region of interest holistically for downstream recognition."],
+["C",2019,"R. Sharma, R. Pandey, A. Nigam","Real-Time Object Detection on Aerial Imagery","CAIP","Cited by 4","Detects objects in aerial imagery in real time for surveillance and mapping."],
+["C",2019,"D. Thapar, G. Jaswal, A. Nigam","Learning Domain Specific Features using Convolutional Autoencoder: A Vein Authentication Case Study using Siamese Triplet Loss Network","ICPRAM","Cited by 6","Learns domain-specific vein features with a convolutional autoencoder and a Siamese triplet-loss network."],
+["C",2019,"D. Thapar, G. Jaswal, A. Nigam","PVSNet: Palm Vein Authentication Siamese Network Trained using Triplet Loss and Adaptive Hard Mining by Learning Enforced Domain Specific Features","IEEE ISBA","Cited by 79","Authenticates palm-vein patterns with a Siamese network trained via triplet loss and adaptive hard mining."],
+["C",2019,"A. Singh, S. H. Patel, G. Jaswal, A. Nigam","FDFNet: A Secure Cancelable Deep Finger Dorsal Template Generation Network Secured via Bio-Hashing","IEEE ISBA","Cited by 12","Generates secure, revocable finger-dorsal templates protected through bio-hashing."],
+["C",2019,"A. Singh, G. Jaswal, A. Nigam","FDSNet: Finger Dorsal Image Spoof Detection Network using Light Field Camera","IEEE ISBA","Cited by 9","Detects finger-dorsal spoofing using the depth cues of a light-field camera."],
+["C",2018,"P. Kaur, A. Sharma, A. Nigam, A. Bhavsar","MR-Srnet: Transformation of Low Field MR Images to High Field MR Images","IEEE ICIP","Cited by 7","Super-resolves low-field MR images into high-field quality."],
+["C",2018,"A. Singh, S. Patel, A. Nigam","Cancelable Knuckle Template Generation Based on LBP-CNN","ECCV Workshops","Cited by 9","Produces revocable knuckle-print templates by combining LBP descriptors with CNN features."],
+["C",2018,"A. Pankajakshan, A. Thakur, D. Thapar, P. Rajan, A. Nigam","All-Conv Net for Bird Activity Detection: Significance of Learned Pooling","INTERSPEECH","Cited by 9","Detects bird activity in audio with an all-convolutional network, highlighting learned pooling."],
+["C",2018,"A. Singh, A. Nigam","Encapsulating the Impact of Transfer Learning, Domain Knowledge and Training Strategies in Deep-Learning Based Architecture: A Biometric Based Case Study","IEEE CVPR Workshops","pp. 1866–1868","Dissects how transfer learning, domain knowledge and training choices shape deep biometric models."],
+["C",2018,"A. Sharma, P. Kaur, A. Nigam, A. Bhavsar","Learning to Decode 7T-like MR Image Reconstruction from 3T MR Images","DLMIA Workshop, MICCAI","Cited by 6","Learns to reconstruct 7T-like MR images from 3T inputs."],
+["C",2018,"Siddhant, Neha, Shaifu, Dileep A. D., A. Nigam","Association Learning based Long Short Term Memory Model for Cloud Workload Prediction","IJCNN (Oral)","Cited by 24","Predicts cloud workload with an association-learning LSTM for resource provisioning."],
+["C",2018,"D. Thapar, D. Aggarwal, P. Agarwal, A. Nigam","VGR-Net: A View Invariant Gait Recognition Network","IEEE ISBA","Cited by 59","Recognises gait across viewing angles with a view-invariant deep network."],
+["C",2018,"A. Singh, V. Mistry, D. Yadav, A. Nigam","GHCLNet: A Generalized Hierarchically Tuned Contact Lens Detection Network","IEEE ISBA","Cited by 22","Detects cosmetic and soft contact lenses, a common iris spoof, with a hierarchically tuned network."],
+["C",2017,"R. R. Jha, S. M. Patil, D. Thapar, A. Nigam","UBSegNet: Unified Biometric ROI Segmentation Network","ACPR","Cited by 12","A single network that segments regions of interest across multiple biometric modalities."],
+["C",2017,"G. Jaswal, A. Nigam, R. Nath","Deformable Multi-Scale Scheme for Biometric Personal Identification","IEEE ICIP","Cited by 6","Identifies individuals with a deformable, multi-scale matching scheme."],
+["C",2017,"T. Jain, S. M. Patil, D. Thapar, M. Tailor, A. Nigam","BrainSegNet: A Segmentation Network for Human Brain Fiber Tractography Data into Anatomically Meaningful Clusters","BMVC Workshops","Cited by 13","Groups tractography streamlines into anatomically meaningful bundles."],
+["C",2017,"S. Jain, R. M. Rameshan, A. Nigam","Object Triggered Egocentric Video Summarization","CAIP","Cited by 7","Summarises long egocentric videos by triggering on objects the wearer interacts with."],
+["C",2017,"G. Jaswal, A. Nigam, R. Nath","Finger Knuckle Image based Personal Authentication using DeepMatching","IEEE ISBA","Cited by 14","Authenticates people from finger-knuckle images with a DeepMatching correspondence approach."],
+["C",2016,"V. Patel, A. Nigam, A. Bhavsar","Automated Brain Tractography Segmentation using Curvature Points","ICVGIP","Cited by 10","Segments brain tractography automatically using curvature points along streamlines."],
+["C",2016,"V. Patel, A. Parmar, M. K. Srivastava, A. Nigam, A. Bhavsar","Brain Tractography Classification using Curvature Points","IWML","","Classifies fibre tracts using curvature-based descriptors."],
+["C",2016,"A. Nigam, Balender, P. Gupta","Automated Soft Contact Lens Detection Using Gradient based Information","VISAPP","Cited by 3","Detects soft contact lenses on the iris using gradient-based cues."],
+["C",2016,"Balender, A. Nigam, P. Gupta","Fully Automated Soft Contact Lens Detection from NIR Iris Images","ICPRAM","Cited by 5","Fully automates soft-lens detection from near-infrared iris images."],
+["C",2016,"A. Nigam, P. Gupta","Finger-Knuckle-Print ROI Extraction Using Curvature Gabor Filter for Human Authentication","VISAPP","Cited by 7","Extracts the knuckle-print region of interest with curvature-Gabor filtering."],
+["C",2015,"A. Nigam, P. Gupta","Tri-Modal Biometric Fusion for Human Authentication by Tracking Differential Code Pattern","NCVPRIPG","Cited by 3","Fuses three biometric modalities via a differential code pattern."],
+["C",2015,"Gitesh, A. Nigam, P. Gupta","Pose and Illumination Invariant Face Recognition using Binocular Stereo 3D Reconstruction","NCVPRIPG","Cited by 2","Recognises faces under varied pose and lighting via binocular stereo 3D reconstruction."],
+["C",2015,"A. Nigam, B. Kumar, J. Triyar, P. Gupta","Iris Recognition Using Discrete Cosine Transform and Relational Measures","CAIP","Cited by 9","Recognises irises using DCT features with relational measures."],
+["C",2015,"Lovish, A. Nigam, B. Kumar, P. Gupta","Robust Contact Lens Detection using Local Phase Quantization and Binary Gabor Pattern","CAIP","Cited by 19","Detects contact-lens spoofing by combining local phase quantization with binary Gabor patterns."],
+["C",2014,"R. Ajmera, A. Nigam, P. Gupta","3D Face Recognition using Kinect","ICVGIP","Cited by 34","Performs 3D face recognition from low-cost Kinect depth sensing."],
+["C",2014,"A. Nigam, P. Gupta","Robust Ear Recognition Using Gradient Ordinal Relationship Pattern","ACCV Workshops","Cited by 10","Recognises ears using a gradient ordinal relationship pattern descriptor."]
+];
+
+const LINKS={};
+const href=t=>LINKS[t]||("https://scholar.google.com/scholar?q="+encodeURIComponent('"'+t+'"'));
+const hl=a=>esc(a).replace(/A\. Nigam/g,"<b>A. Nigam</b>");
+
+const CL=[
+{id:"bio",n:"Biometrics & Recognition",t:"Identity · privacy · robustness",img:"bio-modalities",re:/iris|forehead|crease|\bear\b|knuckle|finger|palm|vein|biometric|fingerprint|face recognition|\becg\b|signature|hand|cancelable|periocular|multi-modal signature|swingsign|touchless/i},
+{id:"gait",n:"Gait & Egocentric Vision",t:"Movement · in-the-wild · privacy",img:"gait-walk",re:/gait|egocentric|camera wearer|scoliosis|motion representation|pedestrian/i},
+{id:"med",n:"Medical Imaging & Neuro-AI",t:"Imaging · synthesis · translation",img:"med-brains",re:/mri|\bmr\b|\b3t\b|7t|\bct\b|tract|fodf|hardi|medical|x-ray|autism|adhd|fmri|ultrasound|brain|pelvic|t2-weighted/i},
+{id:"gen",n:"Generative AI & Representation Learning",t:"Synthesis · multimodal · foundation models",img:"gen-faces",re:/generat|synthes|diffusion|\bgan\b|eeg|labram|flow matching|low vision|metric learning|transfer learning|imitation|steganograph|depth map/i},
+{id:"df",n:"Deepfake & Adversarial Robustness",t:"Trust · security · explainability",img:"deepfake",re:/deepfake|presentation attack|spoof|contact lens|fool a dnn|anonymiz/i}
+];
+
+const S={
+bio:{lede:"A sustained programme covering the full authentication lifecycle across iris, periocular, forehead-crease, ECG, online-signature, ear, knuckle and palm-vein traits: robust segmentation and recognition under unconstrained, cross-sensor and cross-spectral (NIR/VIS/VR) conditions; privacy-preserving cancelable templates and bio-hashing with formal security analysis; and efficient large-scale indexing. After COVID-19 the work pivoted to masked and partial-face traits and to foundation-model transfer, with Prof. Raghavendra Ramachandra (NTNU).",
+sp:[
+["Forehead-crease biometrics","WACV 2022 · WACV-W 2025 · Information Fusion 2026","A mask-robust trait pioneered by the group: forehead creases stay visible when the lower face is covered, are stable over time and hard to spoof. We first showed mobile identification under masked-face scenarios, then learned to generate realistic, subject-specific creases with conditioned piecewise-polynomial curves and diffusion (SSGM + SAGM) to train verifiers in data-scarce regimes, culminating in CreaseGen (B-splines + RL + diffusion).",["Mobile based Human Identification using Forehead Creases","Generating Realistic Forehead-Creases for User Verification","CreaseGen"],fig("crease-masks","Forehead regions and their creases remain detectable even with masks.")+fig("crease-pipeline","Two-module generation: subject-specific (SSGM) and subject-agnostic (SAGM) diffusion."),0,"g1"],
+["Iris across NIR, VIS and VR","IEEE Access 2025 · IJCB 2025 · IJCB 2026 · IJCB 2020","FISNet fuses a PixISegNet branch with a SAM prior through learnable fusion to segment irises in both near-infrared and visible light; VREyeSAM adapts SAM to non-frontal irises from VR headsets with an uncertainty-weighted loss; Diff-IrisPAD detects presentation attacks without attack samples by modelling bona fide irises with diffusion; IHashNet makes large galleries searchable with multi-index hashing.",["FISNET","VREyeSAM","Diff-IrisPAD","IHashNet","PixISegNet"],fig("iris-3","Robust iris recognition across NIR, visible and VR modalities.")+fig("fisnet","FISNet: accurate masks in both NIR and VIS."),1,"g2"],
+["ECG, ear and cancelable biometrics","IJCB 2025 · MTAP 2021 · PAA 2020 · Neurocomputing 2022 · IVC 2020","Cross-domain ECG recognition searches identity cues across local and global features, robust to session variability and sensor drift. A long-running ear programme produced CED-Net for unconstrained ear detection and CG-ERNet for data-scarce recognition. Privacy is built in through deep incremental cancelable templates, patch-level ordinal iris templates, and bio-hashed finger-dorsal templates.",["Generalized Cross-Domain ECG","CG-ERNet","CED-Net","Deep Incremental Cancelable","Cancelable Iris Template"],fig("ecg","Your heartbeat, your identity: from raw ECG to an identity representation.")+fig("ear","Ear image to cancelable template."),0,"g2"],
+["Knuckle, vein and hand biometrics","MTAP 2017 · ISBA 2019 · MVA 2018","Early deep work established finger-knuckle prints as a discriminative biometric (DeepKnuckle), palm-vein authentication with triplet loss and adaptive hard mining (PVSNet, 79 citations), and single-sensor multimodal hand recognition. FKPIndexNet extends this to fast, knowledge-driven indexing for large-scale identification.",["DeepKnuckle","PVSNet","Single-Sensor Hand-Vein","FKIMNet","Bring Your Own Hand"],fig("bio-modalities","Traits studied by the group: iris, ear, fingerprint, palm and signature.")+fig("fkp","FKPIndexNet: 512-d features and an indexing module for fast retrieval."),1,"g1"]
+]},
+gait:{lede:"Who am I, even when the camera is on my head? This cluster identifies people from the way they walk, robust to viewpoint, clothing, carried bags and camera perspective, across third-person surveillance and first-person (egocentric) video. It revealed that egocentric video leaks the wearer’s identity, led to two granted patents, and now carries gait analysis into clinical assessment of scoliosis. Funded by DRDO, with Prof. Chetan Arora (IIT Delhi).",
+sp:[
+["View-invariant gait recognition","ISBA 2018 · PRL 2019 · ACCV 2024","From Siamese metric learning over spatio-temporal 3D-CNN gait-cycle features and the view-invariant VGR-Net, to GaitW for in-the-wild recognition using dynamic information. The goal: one view-invariant gait system for real-world deployment.",["VGR-Net","Gait Metric Learning Siamese","GaitW"],fig("gait-silhouettes","Same identity, different appearances and viewpoints.")+fig("gait-evolution","Evolution of the group’s gait pipeline, 2018–2026."),0,"g1"],
+["Biometrics from egocentric video","ACM MM 2020 · ECCV 2020 · ICCV 2021 · CVPR 2022","Activities and motion patterns in head-mounted video carry a unique biometric signature, even though the wearer is never visible (ACM MM 2020). EgoGaitNet links a wearer’s egocentric video to third-person surveillance footage (ECCV 2020). Subtle 3D rotations then anonymise the wearer while preserving the activity (ICCV 2021), and a black-box camera-rotation attack fools gait classifiers with few queries (CVPR 2022).",["Recognizing Camera Wearer","Is Sharing of Egocentric Video","Anonymizing Egocentric Videos","Merry Go Round"],fig("ego-people","Different people performing the same activity show distinct visual patterns.")+fig("ego-link","Third-person gait phases aligned with egocentric optical flow.")+fig("ego-anon","Identity removed from egocentric video while activities are preserved."),1,"g1"],
+["Gait for health","WACV 2026 · IJCNN 2025 · IEEE Sensors 2026","Gait becomes a clinical signal: ScoliGaitX fuses multi-modal cues from ordinary video to assess scoliosis, DRGait encodes gait dynamism to flag it non-invasively, and UniMoRe learns a unified motion representation by pretraining on gait IMU signals.",["ScoliGaitX","DRGait","UniMoRe"],fig("gait-walk","Third-person silhouettes and first-person views used across the gait work."),0,"g1"]
+]},
+med:{lede:"In partnership with PGIMER Chandigarh and the University of Pittsburgh, this cluster reconstructs, translates and interprets medical images: multi-shell and 7T-quality diffusion MRI from routine 3T scans, white-matter tractography decoded with language models and reinforcement learning, and cross-modality synthesis (CT↔MRI, low-dose→normal-dose CT) with flow matching. It also covers autism and ADHD classification, ultrasound video and radiology report generation.",
+sp:[
+["Diffusion MRI reconstruction & 3T→7T","EMBC 2020 · MRI 2022 · ISBI 2022 · Medical Image Analysis 2023","Multi-shell HARDI and 7T scanners give better fibre-orientation estimates but are impractical in Indian clinical settings. Four generations of models close the gap: MSR-Net (slice level), VRfRNet (voxel-level multi-tissue fODF), LFANet (leapfrog integration + attention) and TrGANet (trapezoidal rule + graph attention), with PA-GAN and multi-context GANs for enhancement. Funded by SERB-CRG.",["MSR-Net","VRfRNet","LFANET","TrGANet","PA-GAN","Enhancing HARDI"],fig("dmri-hero","AI reconstruction from 3T single-shell to 7T multi-shell quality.")+fig("dti","Diffusion tensor: the principal eigenvector gives the local fibre direction."),0,"g1"],
+["Tractography with GPT & RL","ICPR 2024 · ISBI 2025 · ISBI 2026","Streamlines are sequential trajectories, a natural fit for autoregressive language models. Tract-RLFormer learns tract-specific RL policies in a decoder-only transformer; TracTRLFusion fuses anatomical, geometric and connectivity critics; TractoEmbed and TractoGPT treat each tract as a sentence for segmentation; TracktletGPT extends this to tracklets. Earlier work includes BrainSegNet and FS2Net.",["Tract-RLFormer","TracTRLFusion","TractoEmbed","TractoGPT","TracktletGPT","BrainSegNet","FS2Net"],fig("connectome","From dMRI to the brain’s language of connections.")+fig("tract-bundles","Major white-matter tracts segmented into anatomically meaningful bundles.")+fig("tracto-whole","Whole-brain tractography, lateral and coronal views."),1,"g1"],
+["Flow matching for medical image synthesis","MICCAI 2026 · ICASSP 2026 · ISBI 2026 · ICIP 2026","Generation as transport: learn the velocity field that carries one image to another, and take only as many steps as the path needs. VarDeFlow learns where the path starts, a variationally warped source volume, so MR→CT synthesis across five anatomies (873 patients) only refines appearance and needs just five Euler steps. MQ-FlowNet (ongoing) denoises low-dose CT by aggregating four queries along the trajectory instead of integrating it. Related: PRISM-UNET, ESCAN, contrastive-diffusion brain MRI synthesis and efficient 3T→7T attention.",["VarDeFlow","PRISM-UNET","ESCAN","Cross-Modal Brain MRI","Efficient 3D Attention","NoisConFuse","Synthetic T2-Weighted"],fig("vardeflow-anat","VarDeFlow: MR→CT synthesis across brain, head and neck, chest, abdomen and pelvis.")+fig("misalign","Registration leaves soft-tissue misalignment behind (red boxes).")+fig("vardeflow-pipe","VarDeFlow training: a variational deformation network feeds a flow-matching synthesis model.")+fig("mqflow","MQ-FlowNet: four queries, one aggregation, at fixed cost."),0,"g2"],
+["Clinical AI beyond imaging physics","AI in Medicine 2024 · IJCNN 2020 · ACCV 2020 · CVPR-W 2026","Autism identification from unharmonised multi-site MRI with multi-head cross-attention; ADHD classification from fMRI with lightweight graph Siamese networks; hierarchical chest X-ray report generation from pathology tags; and debiased ultrasound-video learning with motion-aware state-space models.",["Autism Spectrum","HLGSNet","Hierarchical X-Ray Report","Debiasing Ultrasound"],fig("med-brains","Brain MRI, tractography and chest CT studied across the group’s clinical work."),1,"g1"]
+]},
+gen:{lede:"Diffusion models, GANs, transformers, flow matching, state-space and decision models, and imitation learning, used both to create realistic signals and as a lens on what makes a signal genuine. The same expertise powers biometric synthesis, signature generation and verification, EEG-guided image synthesis, foundation-model transfer across visual and clinical domains, and assistive AI.",
+sp:[
+["Online signatures: verify and generate","ICPR 2024 · WACV-W 2025 · ACM MM Asia 2025 · IJDAR 2025 · WACV 2026 · IJCB 2026","Jointly modelling verification and generation hardens signature biometrics against forgery: SIGN-Diffusion and SIGN-GAIL generate user-specific trajectories, Trajectory Tactics lets transformers learn exploratory pen strategies, PenFormer and M2SM verify with multimodal spatio-temporal cues, and SwingSign authenticates touchless, in-air signing.",["SIGN-Diffusion","SIGN-GAIL","Trajectory Tactics","PenFormer","M2SM","SwingSign"],fig("gen-faces","Synthetic faces, signatures and medical images produced by the group’s generative models."),0,"g1"],
+["Brain signals, foundation models and assistive AI","ICVGIP 2025 · EMNLP 2026","EEG-guided image synthesis with hybrid embeddings and diffusion; a study of how the LaBraM EEG foundation model transfers across visual and clinical domains with convolutional adapters; and spatially-aware post-training that equips compact models to act as assistive aids for people with low vision.",["EEG-Guided Image Synthesis","Transferability of LaBraM","Small yet Assistive"],fig("flow-hero","Generation as transport: a learned velocity field from source to target."),1,"g1"]
+]},
+df:{lede:"Can we trust what we see and hear? This cluster detects manipulated media and attacks on recognition systems, with an emphasis on explainable evidence, calibrated confidence and robustness to unseen manipulations. Its flagship is AI-Vishleshak, an IndiaAI Mission project with the Directorate of Forensic Services, Shimla.",
+sp:[
+["AI-Vishleshak: multimodal deepfake detection","IndiaAI Mission · 2026–28","A single cross-modal backbone for audio, image, video and multimodal streams; interpretable evidence and calibrated confidence for human forensic examiners; and an adversarially robust design with a comprehensive evaluation protocol, for digital forensics, identity verification and fraud detection.",[],fig("deepfake","Real and manipulated faces with a forensic heat-map."),0,"g1"],
+["Presentation-attack detection & adversarial robustness","ISBA 2018 · CAIP 2015 · ISBA 2019 · IJCB 2026 · CVPR 2022","A decade of spoof detection: soft and cosmetic contact lenses (GHCLNet and earlier gradient and LPQ methods), finger-dorsal spoofs with light-field cameras (FDSNet), and unsupervised iris PAD with diffusion (Diff-IrisPAD). On the attack side, rotating a single frame can fool a video DNN (CVPR 2022), and VStegNet hides data inside video.",["GHCLNet","Robust Contact Lens Detection","FDSNet","Diff-IrisPAD","Merry Go Round","VStegNET"],"",1,"g1"]
+]}
+};
+
+const PROJ=[
+["AI-Vishleshak — Multimodal Deepfake Detection Framework","PI","IndiaAI Mission","₹1.15 Cr","2026–28","Ongoing","IIT Mandi – Directorate of Forensic Services, Shimla","A national-mission effort to build a unified framework for detecting deepfakes across audio, image, video and multimodal streams with strong generalisation to unseen manipulations: a single cross-modal detection backbone, explainable evidence with calibrated confidence for forensic examiners, and an adversarially robust design with a comprehensive evaluation protocol.","A. Nigam (PI); Parimala K., Arnav Bhavsar (Co-PIs)"],
+["DisputeGenAI — Synthetic Data for Card-Dispute Resolution","Co-PI","American Express","₹1.05 Cr","2025–27","Ongoing","IIT Mandi – American Express","A generator for realistic, standards-compliant US card-dispute datasets; a model-agnostic framework benchmarking large and small language models on dispute classification, root-cause analysis and resolution recommendation; and a transfer-learning strategy for moving research models into the American Express production environment.","Parimala K. (PI); A. Nigam, Manoj Thakur (Co-PIs)"],
+["PFCNet / UniMedX — Pancreatic Fluid Analysis & Unified Medical Image Translation","Co-PI","ICMR","₹19.18 L","2025–26","Completed","IIT Mandi – PGIMER Chandigarh","An AI system for pancreatic fluid-collection segmentation, prediction and virtual MRI generation, built on a unified MRI↔CT translation framework that preserves anatomy while enhancing resolution and suppressing noise and artefacts, developed jointly with radiologists at PGIMER.","Pankaj Gupta (PI, PGIMER); Sneha Singh (PI, IIT Mandi); A. Nigam (Co-PI)"],
+["Gait Recognition on Egocentric & Surveillance Cameras","PI","DRDO-DYSL","₹47.3 L","2021–24","Completed","IIT Mandi – IIT Delhi (equal partnership)","View-invariant and in-the-wild gait recognition integrating first- and third-person video. Outcomes include the egocentric gait dataset and EgoGaitNet (ECCV 2020), the adversarial rotation attack (CVPR 2022), and two granted patents on egocentric anonymisation and gait transfer.","A. Nigam (PI, IIT Mandi); Chetan Arora (Host-PI, IIT Delhi)"],
+["Analyzing Diffusion-Weighted Images for Indian Clinical Scenarios","PI","SERB-CRG","₹36.8 L","2021–25","Completed","IIT Mandi – PGIMER Chandigarh","An end-to-end diffusion-MRI pipeline for Indian clinical settings: multi-shell HARDI reconstruction, tractography and automated fibre-tract segmentation. Outcomes include MSR-Net, VRfRNet, LFANet and TrGANet (Medical Image Analysis).","A. Nigam (PI); Arnav Bhavsar (Co-PI); Chirag Ahuja (Co-PI, PGIMER)"],
+["LakshmanRekha — Home Quarantine Management","PI","IIT Jodhpur-iHub","₹10 L","2020–22","Completed","IIT Mandi","An AI-driven mobile app built during COVID-19 for geofenced quarantine monitoring, combining geotagging with biometric authentication to verify identity and location continuously and enable real-time monitoring by authorities.","A. Nigam (PI); Arnav Bhavsar, Gaurav Jaswal (Co-PIs)"],
+["Big-Data Analytics in the CygNet Network-Management System","Co-PI","UAY Scheme (MHRD)","₹1.40 Cr","2015–19","Completed","IIT Mandi – NMSWorks Pvt. Ltd., Chennai","Big-data analytics for event and anomaly detection in large telecom networks. This time-series work, including LSTM-based workload prediction, later informed the group’s temporal modelling in gait and video.","Dileep A. D. (PI); T. Gonzalez, V. Dutta, S. Kailasam, S. Agnihotri, A. Nigam (Co-PIs); S. Srikant (NMSWorks)"],
+["Application of High-Definition Fiber Tracking (HDFT)","Co-PI","SPARK (international)","Travel","2017–20","Completed","IIT Kanpur – University of Pittsburgh","High-Definition Fiber Tractography for neurosurgical planning: automatic segmentation of white-matter bundles and connectivity analysis for disorders such as Alzheimer’s and Parkinson’s. It laid the foundation for the SERB-CRG diffusion-MRI project.","Walter Schneider (PI, Univ. of Pittsburgh); Sudhir K. Pathak, Ratish Kumar, A. Nigam (Co-PIs)"]
+];
+
+const PHD=[
+["2021","Dr. Avantika Singh","avantika-singh","","Application of Deep Learning in Biometrics: Classification, Cancellation, and Indexing","Assistant Professor, IIIT Naya Raipur",""],
+["2022","Dr. Aman Kamboj","aman-kamboj","co-guide Dr. Rajneesh Rani, NIT Jalandhar","Personal Authentication System using Unconstrained Ear Images","Sr. Technical Manager – AI, Michelin R&D, Pune",""],
+["2023","Dr. Ranjeet R. Jha","ranjeet-jha","co-guide Dr. Arnav Bhavsar, IIT Mandi","Diffusion MRI Analysis and Enhancement using Deep Learning Techniques","Assistant Professor, IIT Patna",""],
+["2024","Dr. Daksh Thapar","daksh-thapar","co-guide Dr. Chetan Arora, IIT Delhi","Human Authentication via Gait Analysis from Third- and First-Person (Egocentric) Videos","Applied Scientist, Radius AI",""],
+["2026","Anurag Pandey","anurag-pandey","co-guide Dr. Arnav Bhavsar, IIT Mandi · thesis submitted","Reinforcing Online Signature Biometrics against Forgery through Verification and Generation","Chief Architect, HCLTech",""],
+["2026","Geetanjali Sharma","geetanjali-sharma","co-guide Dr. Raghavendra Ramachandra, NTNU · submitting","Face-Allied Biometrics for Reliable Human Authentication using Iris, Periocular, and Forehead Traits","Joining NTNU, Norway, as Researcher",""]
+];
+
+const MT=[
+["2022","Preethi Srinivasan","preethi-srinivasan","co-guide Dr. Arnav Bhavsar, IIT Mandi","Medical Imaging Techniques for Transformation and Inferences Using Deep Learning","AI Expert, Sahaj.AI, Bangalore",""],
+["2024","Ajay Shastry","ajay-shastry","IIT Delhi · co-guide Dr. Chetan Arora","Attention Models for Robust Pedestrian Detection","AI Researcher, Fujitsu Research, Bangalore",""],
+["2026","Abhishek Tandon","abhishek-tandon","","Synthetic Data Generation and Image Quality Assessment for Forehead-Creases Biometrics","Pursuing Ph.D., IIT Bombay",""],
+["2026","Ankita Joshi","ankita-joshi","co-guide Dr. Arnav Bhavsar, IIT Mandi","A Deep RL-based Framework for Targeted White Matter Tractography","Pursuing Ph.D., IIT Bombay",""],
+["2026","Anoushkrit Goel","anoushkrit-goel","co-guide Dr. Arnav Bhavsar, IIT Mandi · thesis submitted","Deep Learning Methods in 3D for White Matter Tract Segmentation","AI Researcher, Attentive-AI",""]
+];
+
+const LABS=[["lab-ds","Data Science Lab (AI/ML)","80 GPU workstations, DGX H200 + DGX B100; serves 1,000+ UG students"],["lab-5g","5G NEXUS Lab","One of 100 5G Use Case Labs selected by the Ministry of Communications"],["lab-vlsi","VLSI IC Design Lab","Industry-standard EDA tools, aligned with India’s semiconductor mission"],["lab-class","Smart classrooms","Medha Kaksh (150 seats) and Chaitanya Kaksh (60 seats)"],["lab-gyan","Gyan Mandapam & Samvaad Kaksh","Recording studio for MOOCs; hybrid conference facility"]];
+
+const AP=[
+["Present","Professor, School of Computing & Electrical Engineering, IIT Mandi","Leads a multi-thread research group in biometrics, medical imaging and generative AI; PI on national and industry-funded projects; teaches core and advanced deep-learning courses."],
+["2023–26","Chairperson, SCEE, IIT Mandi","May 2023 – July 2026. Academic-administrative leadership of one of the institute’s largest schools."],
+["2022","Associate Professor, SCEE, IIT Mandi",""],
+["2016–22","Assistant Professor, SCEE, IIT Mandi","Established an independent research programme and laboratory, graduated the first doctoral and master’s cohort, and secured foundational grants from SERB, DRDO and other agencies."],
+["2014–16","Visiting Assistant Professor, IIT Mandi","Joined immediately after completing the doctorate."]
+];
+
+const ED=[
+["2009–15","Ph.D., Computer Science & Engineering, IIT Kanpur","9.0 CPI · Advisor: Prof. Phalguni Gupta · Thesis: “Multimodal Biometric based Recognition System.” Built end-to-end multi-trait recognition pipelines: ROI extraction, robust representation and matching."],
+["2007–09","M.Tech., Computer Science & Engineering, IIT Kanpur","9.0 CPI · Advisor: Prof. Phalguni Gupta · Thesis: “A Novel Method for Face Recognition using NUP Measure.”"],
+["1999–03","B.E., Computer Science & Engineering, BBDNITM Lucknow","80%, graduated with Honors."],
+["1995–97","Higher Secondary & Secondary, Kendriya Vidyalaya, IIT Kanpur","Science & Mathematics."]
+];
+
+P.forEach(p=>{p.tags=CL.filter(c=>c.re.test(p[3]+" "+p[4])).map(c=>c.id);if(!p.tags.length)p.tags=["app"]});
+const nOf=id=>P.filter(p=>p.tags.includes(id)).length;
+const findP=k=>P.find(p=>p[3].toLowerCase().includes(k.toLowerCase()));
+const CLX={bio:{hero:"iris-3",chips:["Iris","Forehead-crease","ECG","Ear","Knuckle & vein","Cancelable templates"]},gait:{hero:"gait-silhouettes",chips:["Third-person gait","Egocentric video","Anonymisation","Clinical gait"]},med:{hero:"connectome",chips:["dMRI 3T→7T","Tractography","Flow matching","CT↔MRI","Clinical AI"]},gen:{hero:"gen-faces",chips:["Diffusion","Flow matching","Signatures","EEG","Foundation models"]},df:{hero:"deepfake",chips:["Deepfakes","Presentation attacks","Adversarial robustness"]}};
+const NAMES={bio:"Biometrics",gait:"Gait & egocentric",med:"Medical imaging",gen:"Generative AI",df:"Deepfake & robustness",app:"Applied vision"};
+
+const PAGES=[["home","Home"],["research","Research"],["projects","Projects"],["publications","Publications"],["people","People"],["teaching","Teaching"],["leadership","Leadership"],["about","About"],["contact","Contact"]];
+$("nav").innerHTML=PAGES.slice(1).map(p=>`<a href="#${p[0]}" data-p="${p[0]}">${p[1]}</a>`).join("");
+$("dnav").innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}">${p[1]}</a>`).join("");
+$("fnav1").innerHTML=PAGES.filter(p=>!["home","research"].includes(p[0])).map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join("");
+$("fnav2").innerHTML=CL.map(c=>`<a href="#research-${c.id}">${esc(c.n)}</a>`).join("");
+
+const head=(crumbs,title,lead,art)=>`<section class="phead"><div class="wrap"><div class="crumb rv"><a href="#home">Home</a>${crumbs.map(c=>` / ${c[1]?`<a href="#${c[1]}">${esc(c[0])}</a>`:esc(c[0])}`).join("")}</div><h1 class="rv" style="--d:.05s">${title}</h1>${lead?`<p class="lead rv" style="--d:.12s">${lead}</p>`:""}</div></section>`;
+
+/* ---------- Home ---------- */
+const NEWS=[
+["Dec 2026","Co-organising the first Workshop on Forensic Detection of Deepfake Media (FDDM), co-located with ICVGIP 2026."],
+["2026","VarDeFlow accepted at MICCAI 2026; “Small yet Assistive” accepted at EMNLP 2026 (main conference)."],
+["2026","AI-Vishleshak, a national multimodal deepfake-detection framework, funded by the IndiaAI Mission (₹1.15 Cr, PI)."],
+["2026","Teaching Excellence Award, IIT Mandi, for the fifth time."],
+["Jul 2026","Completed term as Chairperson, School of Computing & Electrical Engineering (May 2023 – July 2026)."],
+["2026","CreaseGen published in Information Fusion (IF 17.4); four papers at IEEE ISBI 2026 and two at WACV 2026."]
+];
+const VEN=["CVPR","ICCV","ECCV","MICCAI","EMNLP","WACV","ACM MM","IJCB","ISBI","ICPR","BMVC","Medical Image Analysis","Information Fusion","AI in Medicine","IEEE Sensors","Neurocomputing"];
+function pHome(){
+  const t=CL.map((c,i)=>`<a class="tile rv" style="--d:${i*.06}s" href="#research-${c.id}"><img src="img/${CLX[c.id].hero}.jpg" alt="" loading="lazy"><div class="in"><div class="n">Cluster ${i+1} · ${nOf(c.id)} papers</div><h3>${esc(c.n)}</h3><p>${esc(S[c.id].lede.split(". ")[0])}.</p><span class="go">Explore →</span></div></a>`).join("");
+  const v=VEN.map(x=>`<span>${x}<i>·</i></span>`).join("");
+  return `<section class="hero"><canvas id="flow" aria-hidden="true"></canvas><div class="veil"></div><div class="wrap"><div class="txt">
+<h1 class="rv">Aditya Nigam</h1>
+<p class="role rv" style="--d:.08s">Professor, Computer Science &amp; Engineering</p>
+<p class="inst rv" style="--d:.12s">School of Computing &amp; Electrical Engineering · IIT Mandi</p>
+<p class="say rv" style="--d:.18s">Trustworthy AI for <span class="w" id="tw">biometrics</span></p>
+<div class="ctas rv" style="--d:.24s"><a class="btn solid" href="#research">Explore research</a><a class="btn" href="#publications">Publications</a></div>
+</div></div><div class="cap rv" style="--d:.4s">Generation as transport: samples flow from noise to an iris, the idea behind the group’s flow-matching work.</div></section>
+<div class="wrap"><div class="stats">
+<div class="rv"><b data-n="2295">0</b><span>Citations</span></div>
+<div class="rv" style="--d:.05s"><b data-n="25">0</b><span>h-index</span></div>
+<div class="rv" style="--d:.1s"><b data-n="66">0</b><span>i10-index</span></div>
+<div class="rv" style="--d:.15s"><b data-n="106">0</b><span>Publications</span></div>
+<div class="rv" style="--d:.2s"><b data-n="4.7" data-p="₹" data-s=" Cr+">0</b><span>Research funding</span></div>
+<div class="rv" style="--d:.25s"><b data-n="2">0</b><span>Granted patents</span></div>
+</div></div>
+<div class="marq" aria-label="Publication venues"><div class="tr">${v}${v}</div></div>
+<section class="band"><div class="wrap"><div class="two" style="align-items:end"><div><h2 class="rv">Five clusters, one question</h2></div><p class="lead rv" style="margin:0">How can learned visual and sequential representations make automated systems both trustworthy and clinically useful? Each cluster answers it for a different kind of signal.</p></div><div class="tiles">${t}</div></div></section>
+<section class="band"><div class="wrap two">
+<div><p class="quote rv">From perception to privacy, from imaging to intelligence.</p><p class="lead rv" style="--d:.1s">Recognising people reliably, detecting when a signal has been faked, and reconstructing medical images so that scarce or noisy scans can still support diagnosis.</p><p class="rv" style="--d:.15s;margin-top:22px"><a class="btn" href="#about">About me</a></p></div>
+<div><h3 class="rv">Latest</h3><ul class="news">${NEWS.map((n,i)=>`<li class="rv" style="--d:${i*.05}s"><b>${n[0]}</b><span>${esc(n[1])}</span></li>`).join("")}</ul></div>
+</div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap two" style="align-items:center">
+<div><h2 class="rv">Join the group</h2><p class="lead rv">Prospective Ph.D. and M.Tech. (Research) students interested in biometrics, medical imaging, generative modelling or media forensics are welcome to write with a CV and a short note on research interests.</p></div>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn solid" href="#contact">Get in touch</a><a class="btn" href="#people">Meet the people</a></div>
+</div></section>`;
+}
+
+/* ---------- Research ---------- */
+function pResearch(){
+  return head([["Research"]],"Research","Five connected clusters, under three pillars: trustworthy multimodal AI, medical imaging and neuro-AI, and generative biometrics.")+
+  `<section><div class="wrap">${CL.map((c,i)=>`<div class="cband"><div class="txt"><div class="num rv">${i+1}</div><h2 class="rv" style="--d:.05s;margin-top:6px">${esc(c.n)}</h2><div class="chips rv" style="--d:.1s">${CLX[c.id].chips.map(x=>`<span>${esc(x)}</span>`).join("")}</div><p class="rv" style="--d:.14s">${esc(S[c.id].lede)}</p><p class="rv" style="--d:.18s"><a class="btn" href="#research-${c.id}">Explore ${nOf(c.id)} papers →</a></p></div><a class="pic rv" href="#research-${c.id}" aria-label="${esc(c.n)}"><img src="img/${CLX[c.id].hero}.jpg" alt="" loading="lazy"></a></div>`).join("")}</div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap"><h2 class="rv">Where the work is going</h2><p class="lead rv">Research roadmap: towards trustworthy, clinically useful, privacy-preserving AI.</p><div class="road">${ROAD.map((r,i)=>`<div class="rv" style="--d:${i*.08}s"><h4>${esc(r[0])}</h4><ul>${r[1].map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ul></div>`).join("")}</div></div></section>`;
+}
+const ROAD=[
+["A · Trustworthy multimodal AI",[["Deepfake detection","unified audio, image and video detectors with explainable outputs and adversarial robustness (AI-Vishleshak)."],["Geometric adversarial defence","extending the Merry-Go-Round rotation attack into a framework for camera-motion-robust classifiers."],["Foundation-model transfer","LaBraM, SAM and CLIP-style backbones adapted to biometrics, EEG and medical imaging with lightweight adapters."],["Privacy-preserving egocentric analytics","extending the ICCV 2021 anonymisation into a full framework for wearable-video sharing."]]],
+["B · Medical imaging & neuro-AI",[["HARDI / dMRI analysis","multi-shell and 7T-quality dMRI from single-shell 3T scans in under 15 minutes for Indian clinical settings, with PGIMER Chandigarh."],["Language-model tractography","extending TractoGPT and TracTRLFusion to full-brain streamlines, disease-specific critics and pre-surgical planning."],["Cross-modality translation","MR→CT preserving anatomy for downstream radiology (ICMR)."],["Medical-image captioning","automated X-ray and CT report generation with pathology tags and multi-head attention."]]],
+["C · Generative biometrics & RL",[["Synthetic biometric datasets","diffusion + RL for privacy-preserving training data, continuing CreaseGen and SIGN-Diffusion."],["Financial synthetic data","DisputeGenAI, user-consistent card-dispute generation and LLM/SLM benchmarking for American Express."],["EEG-guided image synthesis","hybrid embeddings and diffusion for brain-signal-driven visual reconstruction."],["RL-driven biometric quality control","reward-tuned generators and quality assessors (FC-IQA family)."]]]
+];
+function pCluster(id){
+  const i=CL.findIndex(c=>c.id===id),c=CL[i],s=S[id],pv=CL[(i+4)%5],nx=CL[(i+1)%5];
+  const papers=P.filter(p=>p.tags.includes(id)).slice(0,8);
+  return head([["Research","research"],[c.n]],esc(c.n),esc(s.lede))+
+  `<div class="wrap"><div class="chero rv" id="chero"><img src="img/${CLX[id].hero}.jpg" alt="${esc(c.n)}"></div>
+${s.sp.map(x=>{const pp=x[3].map(findP).filter(Boolean);return `<div class="spot ${x[5]?"rev":""}"><div class="txt rv"><h3>${esc(x[0])}</h3><div class="ven">${esc(x[1])}</div><p>${esc(x[2])}</p>${pp.length?`<ul class="pp">${pp.map(p=>`<li><a href="${esc(href(p[3]))}" target="_blank" rel="noopener">${esc(p[3].split(":")[0])}</a> <span class="mute">· ${esc(p[4])}, ${p[1]}</span></li>`).join("")}</ul>`:""}</div><div class="figs ${x[6]||""}">${x[4]||""}</div></div>`}).join("")}
+<section class="band" style="padding-top:40px"><h3 class="rv">Recent papers in this cluster</h3><div style="margin-top:14px">${papers.map(pubHTML).join("")}</div><p class="rv"><a class="btn" href="#publications" data-setc="${id}">All ${nOf(id)} papers →</a></p>
+<div class="pn2"><a href="#research-${pv.id}" class="rv"><span>← Previous cluster</span><b>${esc(pv.n)}</b></a><a href="#research-${nx.id}" class="nx rv"><span>Next cluster →</span><b>${esc(nx.n)}</b></a></div></section></div>`;
+}
+
+/* ---------- Projects ---------- */
+function pProjects(){
+  const amt=[1.15,1.05,.1918,.473,.368,.10,1.40,0],mx=1.4;
+  const bars=PROJ.map((p,i)=>[p[0].split(" —")[0].split(":")[0].replace("Analyzing Diffusion-Weighted Images for Indian Clinical Scenarios","SERB dMRI").replace("Gait Recognition on Egocentric & Surveillance Cameras","DRDO Gait").replace("Big-Data Analytics in the CygNet Network-Management System","CygNet (UAY)").replace("Application of High-Definition Fiber Tracking (HDFT)","HDFT (SPARK)"),amt[i],p[3]]).filter(b=>b[1]>0);
+  return head([["Projects"]],"Research funding","Eight sponsored projects with national agencies, clinical partners and industry.")+
+  `<section class="band" style="padding-top:30px"><div class="wrap"><div class="fund"><div class="kpi rv"><div><b>₹4.7 Cr+</b><span>Total, as PI or Co-PI</span></div><div><b>₹2.1 Cr</b><span>As Principal Investigator</span></div><div><b>2</b><span>Ongoing projects</span></div><div><b>7+</b><span>Partners</span></div></div>
+<div class="bars rv">${bars.map((b,i)=>`<div class="r"><span>${esc(b[0])}</span><div class="tr"><i style="--w:${(b[1]/mx*100).toFixed(1)}%;--d:${i*.07}s"></i></div><b>${esc(b[2])}</b></div>`).join("")}</div></div>
+${PROJ.map(p=>`<div class="proj rv"><div><span class="amt">${esc(p[3])}</span><span class="yr">${esc(p[4])}</span><div class="st ${p[5]==="Ongoing"?"on":""}">${esc(p[5])}</div></div><div><h3 style="font-size:21px">${esc(p[0])}</h3><div class="meta">${esc(p[1])} · ${esc(p[2])} · ${esc(p[6])}</div><p>${esc(p[7])}</p><div style="font-size:14.5px"><span class="mute">Team:</span> ${esc(p[8])}</div></div></div>`).join("")}
+</div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap"><h2 class="rv">Granted patents</h2><p class="lead rv">Both arose from the DRDO-funded gait programme with IIT Delhi.</p>
+<div class="pat"><div class="rv"><h3>System for Anonymizing a Camera-Wearer’s Identity in an Egocentric Video and a Method Thereof</h3><div class="mute" style="font-size:14.5px;margin-top:6px">C. Arora, <b>A. Nigam</b>, D. Thapar · Indian Patent, Granted</div><p>Addresses the privacy risk that a wearable-camera user’s identity can be inferred from the characteristic motion of egocentric video. The system anonymises the wearer’s biometric signature while preserving the footage’s usefulness (ECCV 2020, ICCV 2021).</p></div>${fig("patent-anon","Preserve utility while anonymising identity.")}</div>
+<div class="pat"><div class="rv"><h3>System and Method for Personalizing First-Person Games Using Egocentric Gait Transfer</h3><div class="mute" style="font-size:14.5px;margin-top:6px">C. Arora, <b>A. Nigam</b>, D. Thapar · Indian Patent, Granted</div><p>Transfers a person’s egocentric gait signature into first-person games, personalising gameplay and avatars to how an individual actually moves, turning a privacy liability into a controllable, identity-aware feature.</p></div>${fig("patent-gait","From egocentric gait to personalised gameplay.")}</div>
+</div></section>`;
+}
+
+/* ---------- Publications ---------- */
+let F="all",FC="all",FY=0,Q="",SUM=false;
+const pubHTML=p=>`<div class="pub rv"><div class="t"><a href="${esc(href(p[3]))}" target="_blank" rel="noopener">${esc(p[3])}</a></div><div class="au">${hl(p[2])}</div><div class="v"><span class="ty">${p[0]==="J"?"Journal":"Conference"}</span><i>${esc(p[4])}</i>, ${p[1]}${p[5]?` <span class="x">· ${esc(p[5])}</span>`:""}<span class="acts"><a href="${esc(href(p[3]))}" target="_blank" rel="noopener">Paper ↗</a><button type="button" data-cite="${P.indexOf(p)}">Cite</button></span></div><p class="sm">${esc(p[6])}</p></div>`;
+function pPubs(){
+  const ys=[];for(let y=2014;y<=2026;y++)ys.push([y,P.filter(p=>p[1]===y).length]);
+  const mx=Math.max(...ys.map(y=>y[1]));
+  return head([["Publications"]],"Publications","27 journal articles and 79 conference and workshop papers. Search, filter by type, cluster or year, and copy a citation.")+
+  `<section class="band" style="padding-top:20px"><div class="wrap">
+<div class="yc rv" id="yc" aria-label="Papers per year">${ys.map((y,i)=>`<button type="button" data-y="${y[0]}" aria-pressed="false" aria-label="${y[0]}: ${y[1]} papers" style="--h:${(y[1]/mx*100).toFixed(1)}%;--d:${i*.04}s"><em>${y[1]}</em><i></i></button>`).join("")}</div>
+<div class="yl">${ys.map(y=>`<span>${String(y[0]).slice(2)}</span>`).join("")}</div>
+<div class="ptools"><input id="q" type="search" placeholder="Search title, author, venue or topic" aria-label="Search publications" value="${esc(Q)}">
+<div class="seg" id="segT">${[["all","All"],["J","Journals"],["C","Conferences"]].map(x=>`<button type="button" data-f="${x[0]}" aria-pressed="${F===x[0]}">${x[1]}</button>`).join("")}</div>
+<div class="seg"><button type="button" id="sumt" aria-pressed="${SUM}">${SUM?"Hide":"Show"} summaries</button></div></div>
+<div class="seg" id="segC">${["all",...Object.keys(NAMES)].map(k=>`<button type="button" data-c="${k}" aria-pressed="${FC===k}">${k==="all"?"All topics":NAMES[k]+" · "+nOf(k)}</button>`).join("")}</div>
+<div class="count" id="count"></div><div id="publist" class="${SUM?"showsum":""}"></div></div></section>`;
+}
+function renderPubs(){
+  const q=Q.trim().toLowerCase();
+  const list=P.filter(p=>(F==="all"||p[0]===F)&&(FC==="all"||p.tags.includes(FC))&&(!FY||p[1]===FY)&&(!q||(p[2]+" "+p[3]+" "+p[4]+" "+p[6]+" "+p[1]).toLowerCase().includes(q)));
+  const nJ=list.filter(p=>p[0]==="J").length;
+  $("count").textContent=`Showing ${list.length} of ${P.length} · ${nJ} journal, ${list.length-nJ} conference${FY?" · "+FY:""}`;
+  const years=[...new Set(list.map(p=>p[1]))].sort((a,b)=>b-a);
+  $("publist").innerHTML=list.length?years.map(y=>`<div class="yg"><div class="y">${y}</div><div>${list.filter(p=>p[1]===y).map(pubHTML).join("")}</div></div>`).join(""):'<p class="mute" style="padding:24px 0">No publications match that search.</p>';
+  document.querySelectorAll("#yc button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===FY));
+  reveal();
+}
+function bindPubs(){
+  $("q").addEventListener("input",e=>{Q=e.target.value;renderPubs()});
+  document.querySelectorAll("#segT button").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll("#segT button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPubs()}));
+  document.querySelectorAll("#segC button").forEach(b=>b.addEventListener("click",()=>{FC=b.dataset.c;document.querySelectorAll("#segC button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPubs()}));
+  document.querySelectorAll("#yc button").forEach(b=>b.addEventListener("click",()=>{FY=FY===+b.dataset.y?0:+b.dataset.y;renderPubs()}));
+  $("sumt").addEventListener("click",e=>{SUM=!SUM;e.currentTarget.setAttribute("aria-pressed",SUM);e.currentTarget.textContent=(SUM?"Hide":"Show")+" summaries";$("publist").classList.toggle("showsum",SUM)});
+  renderPubs();
+}
+
+/* ---------- People ---------- */
+const per=(s,i)=>`<div class="per rv" style="--d:${(i%3)*.07}s"><div class="ph"><img src="img/s-${s[2]}.jpg" alt="${esc(s[1])}" loading="lazy"></div><div><div class="yr">${s[0]}</div><h4>${s[6]?`<a href="${esc(s[6])}" target="_blank" rel="noopener">${esc(s[1])}</a>`:esc(s[1])}</h4><div class="now">${esc(s[5])}</div>${s[3]?`<div class="co">${esc(s[3])}</div>`:""}<div class="th">“${esc(s[4])}”</div></div></div>`;
+function pPeople(){
+  return head([["People"]],"People","Mentoring the next generation of researchers. Graduates now hold faculty and applied-science positions at IIT Patna, IIIT Naya Raipur, NTNU, HCLTech, Michelin, Fujitsu and Radius AI.")+
+  `<section class="band" style="padding-top:34px"><div class="wrap">
+<div class="kpi rv"><div><b data-n="4">0</b><span>Ph.D. graduated</span></div><div><b data-n="2">0</b><span>Ph.D. theses submitted / submitting</span></div><div><b data-n="4">0</b><span>M.Tech. (Research) graduated</span></div><div><b data-n="1">0</b><span>M.Tech. (Research) thesis submitted</span></div><div><b data-n="7">0</b><span>Current scholars</span></div></div>
+<h2 class="rv" style="margin-top:50px">Doctoral alumni</h2><div class="ppl">${PHD.map(per).join("")}</div>
+<h2 class="rv">M.Tech. (Research) alumni</h2><div class="ppl">${MT.map(per).join("")}</div>
+<h2 class="rv">Current research group</h2><div class="cur">${CUR.map((c,i)=>`<div class="rv" style="--d:${i*.04}s"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>
+</div></section>`;
+}
+const CUR=[["Soma Chakraborty","Ph.D. · gait & unified motion representation, scoliosis assessment"],["Munish Daroch","Ph.D. · CT–MRI translation & CT denoising"],["Richa Thakur","Ph.D. · ultrasound-video representation learning"],["Pushap Deep Singh","Ph.D. · EEG & foundation-model transfer"],["Chaitanya Kohli","M.Tech. (Research)"],["Yashs Tiwari","M.Tech. (Research)"],["Chirag Gangta","M.Tech. (Research)"]];
+
+/* ---------- Teaching ---------- */
+const TT=[["2025–26",[["CS671","Deep Learning & Its Applications","6th, 8th sem., MS, Ph.D., M.Tech."],["CS672","Advanced Topics in Deep Learning","7th sem., MS, Ph.D., M.Tech."],["IC251","Data Science III","2nd sem."],["DP","Design Practicum","4th sem."]]],["2023–24",[["CS671","Deep Learning & Its Applications","6th, 8th sem., MS, Ph.D., M.Tech."],["CS672","Advanced Topics in Deep Learning","7th sem., MS, Ph.D., M.Tech."],["CS371","System Practicum","6th & 7th sem."]]],["2022–23",[["CS671","Deep Learning & Its Applications","6th, 8th sem., MS, Ph.D., M.Tech."],["CS672","Advanced Topics in Deep Learning","6th, 8th sem., MS, Ph.D., M.Tech."],["CS371","System Practicum","6th & 7th sem."],["MTP","M.Tech. Project Coordinator","B.Tech. final year / M.Tech."]]]];
+function pTeaching(){
+  return head([["Teaching"]],"Teaching","Core and advanced deep-learning courses for B.Tech., M.Tech., MS and Ph.D. students, including large classes of 300+ students.")+
+  `<section class="band" style="padding-top:10px"><div class="wrap">
+<div class="award rv"><svg width="62" height="62" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="22" r="16" fill="none" stroke="var(--red)" stroke-width="2.5"/><path d="M27 12l3 6.2 6.8 1-4.9 4.7 1.2 6.7L27 27.4l-6.1 3.2 1.2-6.7-4.9-4.7 6.8-1z" fill="var(--red)"/><path d="M18 35l-4 15 7-3 4 6 4-12M36 35l4 15-7-3-4 6-4-12" fill="none" stroke="var(--red)" stroke-width="2"/></svg><div><b>Teaching Excellence Award, IIT Mandi</b><div class="mute">Received five times</div><div class="yrs"><i>2019</i><i>2023</i><i>2024</i><i>2025</i><i>2026</i></div></div></div>
+<div class="two"><div class="rv"><h3 style="margin-bottom:8px">Recent courses</h3><div class="scroll"><table class="tt"><thead><tr><th>Course</th><th>Title</th><th>Audience</th></tr></thead><tbody>${TT.map(y=>`<tr class="yrrow"><td colspan="3">${y[0]}</td></tr>`+y[1].map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")).join("")}</tbody></table></div></div>
+<div class="rv" style="--d:.1s"><h3 style="margin-bottom:10px">All courses taught</h3><div class="chips">${["Deep Learning","Advanced Deep Learning","Data Science","System Practicum","Design Practicum","Operating Systems","Computer Networks","Data Structures"].map(x=>`<span>${x}</span>`).join("")}</div>
+<h3 style="margin:30px 0 10px">Mentorship</h3><p>Undergraduate and graduate teaching, M.Tech. project coordination, and doctoral and master’s research supervision across biometrics, medical imaging and generative AI.</p>
+<p style="margin-top:20px"><a class="btn" href="#people">Meet the students →</a></p></div></div>
+</div></section>`;
+}
+
+/* ---------- Leadership ---------- */
+function pLeadership(){
+  return head([["Leadership"]],"Leadership","As Chairperson of the School of Computing &amp; Electrical Engineering (May 2023 – July 2026), I led a transformation of the School’s infrastructure, academic programmes and human resources.")+
+  `<section class="band" style="padding-top:30px"><div class="wrap">
+<div class="stats" style="border-top:1px solid var(--rule)"><div class="rv"><b data-n="25" data-p="₹" data-s=" Cr+">0</b><span>Infrastructure investment</span></div><div class="rv"><b data-n="54">0</b><span>Faculty, all-time high</span></div><div class="rv"><b data-n="14">0</b><span>CSE faculty, from a critical low</span></div><div class="rv"><b data-n="1400" data-s="+">0</b><span>Students served</span></div><div class="rv"><b data-n="8" data-s="+">0</b><span>Facilities built or upgraded</span></div><div class="rv"><b data-n="80" data-s="+">0</b><span>GPU workstations</span></div></div>
+<p class="lead rv" style="margin-top:26px">The School grew from a critically understaffed position to an all-time high of 54 faculty, with 9+ CSE faculty recruited in two to three years, while serving 1,000+ undergraduate and 400+ postgraduate students.</p>
+<div class="labs">${LABS.map((l,i)=>`<figure class="fig rv" style="--d:${i*.06}s"><div class="im"><img src="img/${l[0]}.jpg" alt="${esc(l[1])}" loading="lazy"></div><figcaption><b>${esc(l[1])}</b>${esc(l[2])}</figcaption></figure>`).join("")}</div>
+<div class="two"><div class="rv"><h3 style="margin-bottom:8px">Infrastructure portfolio</h3><div class="scroll"><table class="tt"><thead><tr><th>Facility</th><th>Scope</th><th style="text-align:right">Investment</th></tr></thead><tbody>${INFRA.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div></div>
+<div class="rv" style="--d:.1s"><h3 style="margin-bottom:8px">Academic leadership &amp; service</h3><div class="adm">${ADM.map(a=>`<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}</div></div></div>
+</div></section>`;
+}
+const INFRA=[["Data Science Lab (AI/ML)","80 GPU workstations, DGX H200 + DGX B100, 10+ courses","₹14.5 Cr+"],["5G NEXUS Lab","Govt. of India 5G Use Case Lab, 5G/6G R&D","₹80 L"],["VLSI IC Design Lab","Industry-standard EDA tools for the B.Tech. VLSI programme","₹4.5 Cr"],["Medha Kaksh","150-seat smart classroom, AV systems","₹30 L"],["Chaitanya Kaksh","60-seat smart classroom","₹20 L"],["Gyan Mandapam","Recording studio for MOOCs and online content","₹10 L"],["Samvaad Kaksh","Hybrid conference room","₹20 L"],["Legacy lab upgrades","SPCOM, Control and Power labs modernised","₹1 Cr+"]];
+const ADM=[["Chairperson, SCEE","May 2023 – July 2026"],["School Admission Chair","SCEE, IIT Mandi"],["Hostel Warden","IIT Mandi"],["Faculty recruitment","9+ CSE faculty hired in 2–3 years"],["PG research ecosystem","400+ postgraduate students; augmented seed funding"],["Academic initiatives","SCEE SAMARTHYA research day; AI-SAMARTHYA; ICVGIP and workshops"],["Committees","Research guidance and institutional committees"]];
+
+/* ---------- About ---------- */
+const cvr=a=>`<div class="row rv"><div class="d">${esc(a[0])}</div><div><h4>${esc(a[1])}</h4>${a[2]?`<p class="s">${esc(a[2])}</p>`:""}</div></div>`;
+function pAbout(){
+  return head([["About"]],"About","Professor at IIT Mandi working at the confluence of computer vision, biometrics and medical image analysis.")+
+  `<section class="band" style="padding-top:34px"><div class="wrap two"><div class="rv" style="max-width:68ch">
+<p>My research is unified by one question: how learned visual and sequential representations can make automated systems both trustworthy and clinically useful. On the security side this means recognising people reliably and detecting when a signal has been faked; on the medical side, reconstructing, translating and interpreting images so that scarce or noisy acquisitions can still support diagnosis. The threads share a toolkit of deep representation learning, generative modelling and rigorous evaluation, and increasingly inform one another.</p>
+<p>The work is supported by the IndiaAI Mission, SERB, DRDO, ICMR, UAY and industry partners including American Express, and has produced two granted patents and a deployed biometric quarantine-management application, alongside papers at CVPR, ICCV, ECCV, WACV, MICCAI, EMNLP and IJCB and in journals such as <i>Medical Image Analysis</i> and <i>Information Fusion</i>.</p>
+<p>Equally central is people: four Ph.D. and four M.Tech. (Research) graduates, now faculty and applied scientists across academia and industry. I served as Chairperson of SCEE from May 2023 to July 2026 and have received IIT Mandi’s Teaching Excellence Award five times.</p>
+<p class="mute" style="font-size:15px">Collaborations: IIT Delhi · NTNU Norway · PGIMER Chandigarh · University of Pittsburgh · Directorate of Forensic Services, Shimla · American Express</p></div>
+<div><h3 class="rv">Appointments</h3><div class="tline">${AP.map(cvr).join("")}</div></div></div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap"><h2 class="rv">Education</h2><div class="tline" style="max-width:860px">${ED.map(cvr).join("")}</div></div></section>`;
+}
+
+/* ---------- Contact ---------- */
+function pContact(){
+  return head([["Contact"]],"Contact","For research collaborations, student applications and talks.")+
+  `<section class="band" style="padding-top:20px"><div class="wrap"><div class="cgrid">
+<div class="rv"><span>Email</span><a href="mailto:aditya@iitmandi.ac.in">aditya@iitmandi.ac.in</a><button class="copyb" type="button" data-copy="aditya@iitmandi.ac.in">Copy</button></div>
+<div class="rv" style="--d:.05s"><span>Phone</span>+91 88946 07738<button class="copyb" type="button" data-copy="+91 88946 07738">Copy</button></div>
+<div class="rv" style="--d:.1s"><span>Office</span>School of Computing &amp; Electrical Engineering, IIT Mandi, Kamand, Himachal Pradesh 175005, India</div>
+<div class="rv" style="--d:.15s"><span>Faculty page</span><a href="https://faculty.iitmandi.ac.in/~aditya">faculty.iitmandi.ac.in/~aditya</a></div>
+<div class="rv" style="--d:.2s"><span>Google Scholar</span><a href="https://scholar.google.com/scholar?q=%22A+Nigam%22+IIT+Mandi">Scholar search ↗</a></div>
+</div>
+<div class="two" style="margin-top:60px;align-items:center"><div class="rv"><h2>Prospective students</h2><p class="lead">Ph.D. and M.Tech. (Research) applicants interested in biometrics, medical imaging, generative modelling or media forensics are welcome to write with a CV, transcripts and a short note on which cluster interests you most.</p></div><div class="rv"><a class="btn solid" href="#research">Browse the research clusters</a></div></div>
+</div></section>`;
+}
+
+/* ---------- Router ---------- */
+const ROUTES={home:pHome,research:pResearch,projects:pProjects,publications:pPubs,people:pPeople,teaching:pTeaching,leadership:pLeadership,about:pAbout,contact:pContact};
+const TITLES={home:"Aditya Nigam — IIT Mandi"};
+let cur="";
+function route(first){
+  let h=(location.hash||"#home").slice(1);
+  let html,key=h;
+  if(h.startsWith("research-")&&CL.some(c=>"research-"+c.id===h)){html=()=>pCluster(h.slice(9));key="research"}
+  else if(ROUTES[h])html=ROUTES[h];
+  else{h="home";key="home";html=pHome}
+  if(h===cur)return;cur=h;
+  const go=()=>{stopFlow();$("app").innerHTML=html();after(h)};
+  if(!first&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go();
+  window.scrollTo(0,0);
+  document.querySelectorAll("#nav a,#dnav a").forEach(a=>a.classList.toggle("on",a.dataset.p===key));
+  const nm=h.startsWith("research-")?CL.find(c=>"research-"+c.id===h).n:(PAGES.find(p=>p[0]===h)||[,""])[1];
+  document.title=h==="home"?TITLES.home:nm+" — Aditya Nigam";
+  closeDrawer();
+}
+function after(h){
+  reveal();counters();
+  if(h==="home"){startFlow();typer()}
+  if(h==="publications")bindPubs();
+  document.querySelectorAll("[data-setc]").forEach(a=>a.addEventListener("click",()=>{FC=a.dataset.setc;FY=0}));
+  const ch=$("chero");if(ch)requestAnimationFrame(()=>ch.classList.add("in"));
+}
+window.addEventListener("hashchange",()=>route(false));
+
+/* ---------- Reveal & counters ---------- */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+function reveal(){document.querySelectorAll(".rv:not(.in),.yc:not(.in)").forEach(el=>rio.observe(el))}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,pre=el.dataset.p||"",suf=el.dataset.s||"",dec=String(n).includes(".")?1:0,t0=performance.now(),D=1400;
+  const fmt=v=>pre+(dec?v.toFixed(1):Math.round(v).toLocaleString("en-IN"))+suf;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=fmt(n);return}
+  const st=t=>{const k=Math.min(1,(t-t0)/D),e2=1-Math.pow(1-k,3);el.textContent=fmt(n*e2);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.4});
+function counters(){document.querySelectorAll("[data-n]").forEach(el=>cio.observe(el))}
+
+/* ---------- Typewriter ---------- */
+let twT=0;
+function typer(){
+  const W=["biometrics","medical imaging","gait & egocentric vision","generative models","deepfake forensics"];
+  const el=$("tw");if(!el)return;clearTimeout(twT);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=W.join(", ");el.style.borderRight="0";return}
+  let i=0,j=W[0].length,del=true;
+  const tick=()=>{if(!document.body.contains(el))return;const w=W[i];
+    if(del){j--;if(j<=0){del=false;i=(i+1)%W.length}}else{j++;if(j>=W[i].length){del=true;el.textContent=W[i];twT=setTimeout(tick,1900);return}}
+    el.textContent=W[i].slice(0,Math.max(0,j));twT=setTimeout(tick,del?38:70)};
+  twT=setTimeout(tick,2200);
+}
+
+/* ---------- Flow-field hero ---------- */
+let raf=0,flowRO=null;
+function stopFlow(){cancelAnimationFrame(raf);raf=0;if(flowRO){flowRO.disconnect();flowRO=null}}
+function startFlow(){
+  const cv=$("flow");if(!cv)return;const ctx=cv.getContext("2d");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,dpr=1,pts=[],cx=0,cy=0,R=0,sx=0,sy=0;
+  const rnd=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const css=getComputedStyle(document.documentElement);
+  function setup(){
+    const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const narrow=W<760;cx=narrow?W*.5:W*.8;cy=narrow?H*.8:H*.5;R=Math.min(H*(narrow?.16:.3),W*.22);
+    sx=narrow?W*.12:W*.42;sy=narrow?H*.55:H*.5;
+    const N=Math.round(Math.min(1700,W*H/430));
+    pts=Array.from({length:N},()=>{const ring=Math.random(),a=Math.random()*Math.PI*2;
+      const rr=ring<.18?R*(.18+Math.random()*.2):ring<.7?R*(.55+Math.random()*.3):R*(.92+Math.random()*.1);
+      return{s:[sx+rnd()*R*.55,sy+rnd()*R*.55],t:[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr],u:Math.random(),v:.0016+Math.random()*.0026,b:(Math.random()-.5)*R*1.3}});
+  }
+  const lerp=(a,b,k)=>a+(b-a)*k;
+  const hex=h=>{h=h.trim();if(h.startsWith("light-dark"))return null;const m=h.match(/#([0-9a-f]{6})/i);return m?[parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16)]:null};
+  const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+  const C0=dark?[111,122,140]:[139,149,167],C1=dark?[255,90,102]:[193,18,31];
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      if(!reduce){p.u+=p.v;if(p.u>1){p.u=0}}
+      const k=p.u,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const mx=(p.s[0]+p.t[0])/2,my=(p.s[1]+p.t[1])/2+p.b;
+      const x=(1-e)*(1-e)*p.s[0]+2*(1-e)*e*mx+e*e*p.t[0],y=(1-e)*(1-e)*p.s[1]+2*(1-e)*e*my+e*e*p.t[1];
+      const c=[0,1,2].map(i=>Math.round(lerp(C0[i],C1[i],e)));
+      const al=k<.06?k/.06:k>.94?(1-k)/.06:1;
+      ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${(.35+.6*e)*al})`;
+      const sz=1+e*1.6;ctx.fillRect(x-sz/2,y-sz/2,sz,sz);
+    }
+    ctx.strokeStyle=`rgba(${C1.join(",")},.55)`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,R*1.06,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=dark?"#ececec":"#1a1a1a";ctx.beginPath();ctx.arc(cx,cy,R*.15,0,Math.PI*2);ctx.fill();
+    if(!reduce)raf=requestAnimationFrame(frame);
+  }
+  setup();frame();
+  flowRO=new ResizeObserver(()=>{setup();if(reduce)frame()});flowRO.observe(cv);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(cur==="home"&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
+}
+
+/* ---------- Header, progress, drawer, top ---------- */
+const hdr=$("hdr"),prog=$("prog"),top=$("totop");
+addEventListener("scroll",()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle("sc",y>8);prog.style.transform=`scaleX(${h>0?y/h:0})`;top.classList.toggle("show",y>700)},{passive:true});
+top.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const dr=$("drawer");
+function closeDrawer(){dr.classList.remove("open");dr.setAttribute("aria-hidden","true")}
+$("bopen").addEventListener("click",()=>{dr.classList.add("open");dr.setAttribute("aria-hidden","false")});
+$("dsh").addEventListener("click",closeDrawer);
+
+/* ---------- Command palette ---------- */
+const IDX=[...PAGES.map(p=>({k:"Page",t:p[1],s:"",h:"#"+p[0]})),...CL.map(c=>({k:"Cluster",t:c.n,s:c.t,h:"#research-"+c.id})),...PHD.concat(MT).map(s=>({k:"Person",t:s[1].replace("Dr. ",""),s:s[5],h:"#people"})),...CUR.map(c=>({k:"Person",t:c[0],s:c[1],h:"#people"})),...PROJ.map(p=>({k:"Project",t:p[0],s:p[2],h:"#projects"})),...P.map(p=>({k:"Paper",t:p[3],s:p[4]+", "+p[1],u:href(p[3])}))];
+const pal=$("pal"),pq=$("pq"),pl=$("pl");let sel=0,res=[];
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||"");$("kk").textContent=isMac?"⌘ K":"Ctrl K";
+function openPal(){pal.classList.add("open");pq.value="";runPal();setTimeout(()=>pq.focus(),10)}
+function closePal(){pal.classList.remove("open")}
+function runPal(){const q=pq.value.trim().toLowerCase();res=(q?IDX.filter(x=>(x.t+" "+x.s).toLowerCase().includes(q)):IDX.filter(x=>x.k!=="Paper").slice(0,14)).slice(0,40);sel=0;drawPal()}
+function drawPal(){pl.innerHTML=res.length?res.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}"><em>${x.k}</em><span>${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:""}</span></li>`).join(""):'<li aria-selected="false"><span class="mute">No matches</span></li>';const s=pl.querySelector('[aria-selected=true]');if(s)s.scrollIntoView({block:"nearest"})}
+function pick(i){const x=res[i];if(!x)return;closePal();if(x.u){const a=document.createElement("a");a.href=x.u;a.target="_blank";a.rel="noopener";a.click()}else location.hash=x.h.slice(1)}
+pq.addEventListener("input",runPal);
+pq.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sel=Math.min(res.length-1,sel+1);drawPal();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(0,sel-1);drawPal();e.preventDefault()}else if(e.key==="Enter"){pick(sel)}});
+pl.addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)pick(+li.dataset.i)});
+pal.addEventListener("click",e=>{if(e.target===pal)closePal()});
+$("kopen").addEventListener("click",openPal);
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.classList.contains("open")?closePal():openPal()}else if(e.key==="Escape"){closePal();closeDrawer()}else if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)&&!pal.classList.contains("open")){e.preventDefault();openPal()}});
+
+/* ---------- Lightbox ---------- */
+const lb=$("lb");let lbList=[],lbI=0;
+function lbShow(){const im=lbList[lbI];$("lbi").src=im.src;$("lbi").alt=im.alt;$("lbc").textContent=im.alt+(lbList.length>1?`  (${lbI+1} / ${lbList.length})`:"")}
+document.addEventListener("click",e=>{const im=e.target.closest(".fig img");if(!im)return;lbList=[...document.querySelectorAll("#app .fig img")];lbI=lbList.indexOf(im);lbShow();try{lb.showModal()}catch(_){}});
+$("lbx").addEventListener("click",()=>lb.close());
+$("lbp").addEventListener("click",()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow()});
+$("lbn").addEventListener("click",()=>{lbI=(lbI+1)%lbList.length;lbShow()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("lbp").click();if(e.key==="ArrowRight")$("lbn").click()});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+/* ---------- Copy (citation, contact) ---------- */
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)};
+const cite=p=>`${p[2]}. ${p[3]}. ${p[4]}, ${p[1]}.`;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-cite],[data-copy]");if(!b)return;const txt=b.dataset.copy||cite(P[+b.dataset.cite]);try{await navigator.clipboard.writeText(txt);toast(b.dataset.copy?"Copied":"Citation copied")}catch(_){toast(txt.slice(0,80)+"…")}});
+
+route(true);
+}
+</script>
+</body>
+</html>
